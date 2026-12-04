@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audit_checks import EXPECTED, FAULTS, QUIET, comp_levels, correct, pixel_metrics, relabel, short  # noqa: E402
 from larissa.dataset import LarissaSynth  # noqa: E402
 from larissa.detect import (_lum, add_sensor_noise, binary_open, calibrate_threshold, classify_components,  # noqa: E402
-                            detect, difference_map, dilate, erode, verdict)
+                            detect, difference_map, dilate, erode, exact_quantile, verdict)
 from larissa.gaussians import GaussianModel, render  # noqa: E402
 from larissa.scene import COMPONENTS, build_satellite, look_at, perturb, render_scene  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
@@ -85,16 +85,16 @@ def blur3(x):
 
 
 @torch.no_grad()
-def tau2d(imgs, refs, quantile=0.995, floor=0.04):
-    v = torch.cat([difference_map(i, r).flatten() for i, r in zip(imgs, refs)])
-    return max(floor, torch.quantile(v, quantile).item())
+def tau2d(imgs, refs, quantile=0.995, floor=0.04, shift=2):
+    v = torch.cat([difference_map(i, r, shift=shift).flatten() for i, r in zip(imgs, refs)])
+    return max(floor, exact_quantile(v, quantile))
 
 
 @torch.no_grad()
-def detect2d(imgs, refs, ref_comp, tau):
+def detect2d(imgs, refs, ref_comp, tau, shift=2):
     masks, voted, comps = [], [], {n: [0, 0] for c, n in COMPONENTS.items() if c}
     for img, ref, comp in zip(imgs, refs, ref_comp):
-        mask = binary_open(difference_map(img, ref) > tau)
+        mask = binary_open(difference_map(img, ref, shift=shift) > tau)
         mk = dilate(mask, 5)
         masks.append(mask)
         voted.append(mk)
@@ -152,13 +152,17 @@ def main():
     ap.add_argument("--passes", type=int, default=5, help="healthy calibration passes")
     ap.add_argument("--tag", default="")
     ap.add_argument("--deltas", default="0,1,2,5,10,20,45")
+    ap.add_argument("--min-votes", type=int, default=2, help="minimum cameras voting changed per Gaussian")
+    ap.add_argument("--shift", type=int, default=2, help="shift tolerance window radius in pixels")
+    ap.add_argument("--baseline", default=None, help="optional path to baseline_gaussians.pt")
     args = ap.parse_args()
     dev = torch.device(args.device)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     data = LarissaSynth(args.data)
     S = data.meta["resolution"]
-    model = GaussianModel.from_state_dict(torch.load(Path(args.data) / "baseline_gaussians.pt", weights_only=True), dev)
+    base_path = Path(args.baseline) if args.baseline else Path(args.data) / "baseline_gaussians.pt"
+    model = GaussianModel.from_state_dict(torch.load(base_path, weights_only=True), dev)
     healthy = build_satellite(None, 68.0)
     deltas = [float(x) for x in args.deltas.split(",")]
     runs = []
@@ -179,14 +183,17 @@ def main():
         ref_cams, cams = cams_at(0.0, S), cams_at(delta, S)
         comp0 = [render_scene(healthy, c, device=dev)["comp"] for c in ref_cams]
         ref_comp = {"ref2d": comp0, "warp2d": [warp_to(c, a, b, nearest=True) for c, a, b in zip(comp0, ref_cams, cams)]}
+        # cache baseline 3DGS renders once per offset (nominal cameras never change across seeds)
+        with torch.no_grad():
+            cached_base = [render(model, c) for c in cams]
         # how well the baseline renders these views (noise free, nominal poses)
         ps, hi, fg = [], 0, 0
         with torch.no_grad():
-            for c in cams:
+            for c, bo in zip(cams, cached_base):
                 tr = render_scene(healthy, c, device=dev)
-                o = render(model, c)["rgb"].clamp(0, 1)
+                o = bo["rgb"].clamp(0, 1)
                 ps.append(float(-10 * torch.log10(((o - tr["rgb"]) ** 2).mean())))
-                dm = difference_map(tr["rgb"], o)
+                dm = difference_map(tr["rgb"], o, shift=args.shift)
                 hi += int(((tr["comp"] > 0) & (dm > 0.04)).sum()); fg += int((tr["comp"] > 0).sum())
         diag[delta] = {"psnr": st.mean(ps), "foreground_share_above_0.04": hi / fg}
         print(f"delta {delta:g}: baseline PSNR {diag[delta]['psnr']:.2f} dB, foreground above 0.04: {100 * hi / fg:.2f}%", flush=True)
@@ -197,15 +204,23 @@ def main():
             refs = {"ref2d": refs0, "warp2d": [warp_to(r, a, b) for r, a, b in zip(refs0, ref_cams, cams)]}
             cal = [[capture(healthy, c, gen)[0] for c in cams] for _ in range(args.passes)]   # healthy passes, current poses
             flat = [i for p in cal for i in p]
-            tau_g = calibrate_threshold(model, flat, cams * args.passes)
-            fr = [{n: c["fraction"] for n, c in detect(model, p, cams, tau_g).components.items()} for p in cal]
-            thr_g, thr_g1 = levels(fr), levels(fr[:1])
-            run = {"delta": delta, "seed": seed, "tau_3dgs": tau_g, "tau_3dgs_k1": tau_g,
+            tau_g = calibrate_threshold(model, flat, cams * args.passes, shift=args.shift,
+                                        cached_renders=cached_base * args.passes)
+            # True single-pass calibration for 3dgs_k1 (tau AND component levels from pass 0 only)
+            tau_g1 = calibrate_threshold(model, cal[0], cams, shift=args.shift, cached_renders=cached_base)
+            fr = [{n: c["flagged"] / max(1, c["evaluated"])
+                   for n, c in detect(model, p, cams, tau_g, min_votes=args.min_votes, shift=args.shift,
+                                      cached_renders=cached_base).components.items()} for p in cal]
+            fr1 = [{n: c["flagged"] / max(1, c["evaluated"])
+                    for n, c in detect(model, cal[0], cams, tau_g1, min_votes=args.min_votes, shift=args.shift,
+                                       cached_renders=cached_base).components.items()}]
+            thr_g, thr_g1 = levels(fr), levels(fr1)
+            run = {"delta": delta, "seed": seed, "tau_3dgs": tau_g, "tau_3dgs_k1": tau_g1,
                    "levels_3dgs": thr_g, "levels_3dgs_k1": thr_g1, "3dgs": {}, "3dgs_k1": {}}
             tau_r, thr_r = {}, {}
             for m in M2:
-                tau_r[m] = tau2d(flat, refs[m] * args.passes)
-                thr_r[m] = levels([{n: c["fraction"] for n, c in detect2d(p, refs[m], ref_comp[m], tau_r[m])["components"].items()}
+                tau_r[m] = tau2d(flat, refs[m] * args.passes, shift=args.shift)
+                thr_r[m] = levels([{n: c["fraction"] for n, c in detect2d(p, refs[m], ref_comp[m], tau_r[m], shift=args.shift)["components"].items()}
                                    for p in cal])
                 run.update({"tau_" + m: tau_r[m], "levels_" + m: thr_r[m], m: {}})
             for name, (fault, az) in FAULTS.items():
@@ -219,15 +234,23 @@ def main():
                     else:
                         a, b = render_scene(scene, true, device=dev), render_scene(href, true, device=dev)
                         gts.append(((a["comp"] != b["comp"]) | (a["material"] != b["material"])).cpu())
-                det = detect(model, imgs, cams, tau_g, comp_thresholds=thr_g)
-                for key, th in (("3dgs", thr_g), ("3dgs_k1", thr_g1)):
-                    relabel(det, th)
-                    cl = classify_components(model, imgs, cams, det, log=QUIET)
-                    run[key][name] = summarize(name, verdict(cl), [n for n, c in det.components.items() if c["changed"]],
-                                               det.masks, gts)
-                    run[key][name]["types"] = {n: c["type"] for n, c in cl.items()}
+                det5 = detect(model, imgs, cams, tau_g, comp_thresholds=thr_g, min_votes=args.min_votes,
+                              shift=args.shift, cached_renders=cached_base)
+                cl5 = classify_components(model, imgs, cams, det5, log=QUIET)
+                run["3dgs"][name] = summarize(name, verdict(cl5), [n for n, c in det5.components.items() if c["changed"]],
+                                              det5.masks, gts)
+                run["3dgs"][name]["types"] = {n: c["type"] for n, c in cl5.items()}
+
+                det1 = (det5 if abs(tau_g1 - tau_g) < 1e-12
+                        else detect(model, imgs, cams, tau_g1, comp_thresholds=thr_g1, min_votes=args.min_votes,
+                                    shift=args.shift, cached_renders=cached_base))
+                relabel(det1, thr_g1)
+                cl1 = classify_components(model, imgs, cams, det1, log=QUIET)
+                run["3dgs_k1"][name] = summarize(name, verdict(cl1), [n for n, c in det1.components.items() if c["changed"]],
+                                                 det1.masks, gts)
+                run["3dgs_k1"][name]["types"] = {n: c["type"] for n, c in cl1.items()}
                 for m in M2:
-                    d2 = detect2d(imgs, refs[m], ref_comp[m], tau_r[m])
+                    d2 = detect2d(imgs, refs[m], ref_comp[m], tau_r[m], shift=args.shift)
                     cl = classify2d(imgs, refs[m], ref_comp[m], d2, thr_r[m])
                     run[m][name] = summarize(name, verdict(cl), [n for n, c in d2["components"].items() if c["changed"]],
                                              d2["masks"], gts)
@@ -250,10 +273,11 @@ def main():
                 row[name] = {"correct": sum(r[m][name]["correct"] for r in rs),
                              "fp_rate": st.mean(r[m][name]["fp_rate"] for r in rs)}
                 if name in TARGET:
+                    allowed = {TARGET[name]} | ({"bus"} if name == "antenna_missing" else set())
                     row[name].update({"iou": st.mean(r[m][name]["iou"] for r in rs),
                                       "recall": st.mean(r[m][name]["recall"] for r in rs),
                                       "target_reported": sum(r[m][name]["target_reported"] for r in rs),
-                                      "extra_parts": sum(len(set(r[m][name]["changed"]) - {TARGET[name], "bus"}) > 0 for r in rs)})
+                                      "extra_parts": sum(len(set(r[m][name]["changed"]) - allowed) > 0 for r in rs)})
             row["total"] = sum(row[n]["correct"] for n in FAULTS)
             summary.append(row)
             print(f"{delta:5g} {m:8s} {row['tau_mean']:.3f}  " + " ".join(f"{row[n]['correct']:2d}" for n in FAULTS)

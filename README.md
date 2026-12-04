@@ -156,6 +156,7 @@ images; 20 random draws per offset (results in `audit/ablation_offsets.json`, fi
 | Offset | 3DGS: faults /60, healthy /20, Sun /20 | Reference image | Warped reference image |
 |---|---|---|---|
 | 0° | 60, 20, 20 | 60, 20, 20 | 60, 20, 20 |
+| 0.5° | 60, 20, 20 | 60, 20, 20 | 60, 20, 20 |
 | 1° | 60, 20, 20 | 60, 20, 20 | 60, 19, 20 |
 | 2° | 60, 20, 20 | 60, 20, 9 | 60, 20, 15 |
 | 3° | 60, 20, 19 | 45, 20, 7 | 59, 20, 8 |
@@ -175,6 +176,22 @@ images; 20 random draws per offset (results in `audit/ablation_offsets.json`, fi
 
 `audit/ablation_offsets_singlepass_v1.json` is an earlier run of the same experiment with single-pass calibration
 and without the warped detector.
+
+## Independent Audit Fixes and Improvements
+
+A follow-up code audit and verification suite (`tests/test_larissa.py`, `tools/audit_fairness_and_heldout.py`, `tools/eval_sh3.py`; outputs in `audit/audit_improvements_eval.json`, `audit/sh3_experiment.json`, `audit/sh3_offsets_eval.json`) identified and fixed several implementation bugs and tested key improvements:
+
+- **Bug fixes in `larissa/detect.py`, `larissa/scene.py`, and `tools/`:**
+  - Replaced `u.round()` with `torch.floor(u)` to match the `(j + 0.5, i + 0.5)` pixel-center convention (fixing a systematic +0.5 px lookup shift).
+  - Replaced unseeded 2M-pixel random subsampling in `calibrate_threshold` (which triggered during 5-pass calibration at 2.62M pixels) with deterministic `torch.kthvalue` exact quantiles.
+  - Replaced `torch.nanmedian` (lower-median = minimum for 2-view Gaussians) with an exact interpolated median for even view counts, and used unrounded fractions in `calibrate_components`.
+  - Fixed `3dgs_k1` in `tools/ablation_reference.py` to calibrate `tau` on pass 1 only (instead of leaking 5-pass `tau`), fixed `extra_parts` accounting, cached baseline renders per offset, and fixed material-name lookup in `tools/offset_diag_render.py`.
+- **Multi-view agreement (`min_votes=2`) + Degree-3 SH (`--sh-degree 3`):**
+  - Requiring at least 2 cameras to vote changed (`min_votes=2`, preventing 1 of 2 views from flagging a Gaussian) eliminates healthy antenna false alarms completely (**180/180 healthy** across 0°–45° even with single-pass calibration) and restores blanket detection at 45° (**540/540 faults** even with the original SH-1 baseline).
+  - Upgrading the baseline from degree-1 to degree-3 spherical harmonics (`16` coeffs, `940 s` training) cuts Camera 1's specular error at 45° from **65.7% to 10.1%**, keeps `tau = 0.040` out to 45°, and reaches **540/540 faults, 180/180 healthy, and 174/180 Sun-shift** verdicts across 0°–45° with single-pass calibration (`audit/sh3_offsets_eval.json`).
+- **2D fairness baselines and held-out faults (`audit/audit_improvements_eval.json`):**
+  - Giving single-reference 2D detectors wider shift windows (`±4 px`, `±6 px`) or per-camera thresholds extends their fault tolerance to 5° (`58–60/60`), but all four still collapse to `0–20/60` from 10° onward due to 3D parallax. A 10°-spaced warped reference library still drops to `37/60` at the 5° midpoint.
+  - Evaluated on 11 unseen held-out faults/severities, the frozen detector correctly detects and types port hinges down to `5°`, a `15°` starboard hinge, MLI patches down to `1%` of bus area, and a degraded radiator (`10/10` each), while revealing a real physical failure mode: a missing thruster nozzle in shadow (`0/10`) falls below the `0.04` contrast floor (`luminance ≈ 0.029`).
 
 ## Dataset and notebook
 
@@ -199,8 +216,12 @@ pip install -r requirements.txt && python run_demo.py --device cpu --quick
 ```
 
 Expect about 16 minutes on a Tesla P40, almost all of it baseline training. To
-re-run only the detection on a saved baseline:
-`python run_demo.py --load-baseline results/baseline_gaussians.pt --out results_rerun`.
+re-run only the detection on the released baseline:
+`python run_demo.py --load-baseline data/larissa_synth_v1/baseline_gaussians.pt --out results_rerun`.
+To train a degree-3 SH baseline:
+`python run_demo.py --sh-degree 3 --device cuda:0 --out results_sh3`.
+To run the unit test suite:
+`python -m unittest discover -s tests -v`.
 
 Outputs go to `results/`: `summary.md`, `summary.json`, `scenarios.png`,
 `training_views.png`, `log.txt` and the trained baseline (`baseline_gaussians.pt`,
@@ -219,6 +240,14 @@ not committed).
 | `tools/paper_figures.py` | Figures 2 and 3 of the paper, from the released dataset |
 | `tools/audit_checks.py` | Calibration diagnostics, exact pixel metrics, antenna and shadow checks, parameter sweep, repeat draws |
 | `tools/audit_followup.py` | Failure modes of the sweep; calibration on a healthy pass of the inspection cameras |
+| `tools/ablation_reference.py` | Camera-offset comparison: 3DGS against plain and homography-warped reference images |
+| `tools/audit_fairness_and_heldout.py` | Bug-fix evaluation, 2D fairness baselines (wider shifts, per-camera thresholds, reference library), and held-out fault sweep |
+| `tools/eval_sh3.py` | Degree-3 spherical harmonics training and multi-offset evaluation |
+| `tools/offset_diag_render.py` | Per-camera, per-component, and per-material rendering error diagnostics (with `--specular-scale` ablation) |
+| `tools/offset_diag_healthy.py` | Healthy-pass antenna intermittency diagnostic |
+| `tools/offset_figure.py` | Camera-offset comparison figure (`paper_figures/fig_offsets.png`) |
+| `tools/make_videos.py` | Orbit presentation video and GIFs |
+| `tests/test_larissa.py` | Unit tests (brute-force EWA forward/backward parity, SH-3 orthonormality, pixel alignment, deterministic quantiles, voting, homography) |
 | `larissa/report.py` | Figures and the markdown summary |
 | `run_demo.py` | End-to-end script |
 

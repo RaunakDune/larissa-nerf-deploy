@@ -43,6 +43,10 @@ def main():
     ap.add_argument("--out", default="results")
     ap.add_argument("--quick", action="store_true", help="tiny settings for a CPU smoke test")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--sh-degree", type=int, default=1, choices=(0, 1, 2, 3),
+                    help="spherical-harmonics degree for training (1 matches v1; 3 improves specular views)")
+    ap.add_argument("--min-votes", type=int, default=2,
+                    help="minimum cameras voting changed per Gaussian (2 rejects single-view artifacts)")
     ap.add_argument("--load-baseline", default=None, help="reuse a trained baseline_gaussians.pt (skips training)")
     args = ap.parse_args()
     if args.quick:
@@ -90,7 +94,7 @@ def main():
     t0 = time.time()
     views_cpu = [{"rgb": v["rgb"].cpu(), "depth": v["depth"], "comp": v["comp"]} for v in train_views]
     if args.load_baseline:
-        model = GaussianModel.from_state_dict(torch.load(args.load_baseline), dev)
+        model = GaussianModel.from_state_dict(torch.load(args.load_baseline, weights_only=True), dev)
         meta_path = Path(args.load_baseline).with_name("baseline_meta.json")
         meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
         timings["baseline_train_s"] = meta.get("train_seconds", float("nan"))
@@ -99,7 +103,7 @@ def main():
     else:
         model = init_from_views(views_cpu, list(train_cams), stride=2 if S <= 128 else 3,
                                 voxel=0.035 if S <= 128 else 0.02, max_points=6000 if args.quick else 60000,
-                                device=dev)
+                                device=dev, sh_degree=args.sh_degree)
         log(f"initialized {len(model)} Gaussians (labelled by component)")
         model = train(model, [v["rgb"] for v in train_views], train_cams, iters=args.iters,
                       log_every=max(1, args.iters // 10),
@@ -121,7 +125,7 @@ def main():
     # ------------------------------------------------------------------ threshold
     tau = calibrate_threshold(model, hold_imgs, hold_cams)
     log(f"change threshold calibrated on healthy held-out views: tau = {tau:.4f}")
-    comp_thr = calibrate_components(model, hold_imgs, hold_cams, tau)
+    comp_thr = calibrate_components(model, hold_imgs, hold_cams, tau, min_votes=args.min_votes)
     log("component alarm levels: " + ", ".join(f"{k} {v:.3f}" for k, v in comp_thr.items()))
 
     # ------------------------------------------------------------------ inspections
@@ -146,7 +150,7 @@ def main():
                 gt_masks.append(((r["comp"] != h["comp"]) | (r["material"] != h["material"])).cpu())
         if dev.type == "cuda":
             torch.cuda.synchronize()
-        det = detect(model, imgs, insp_cams, tau, comp_thresholds=comp_thr)
+        det = detect(model, imgs, insp_cams, tau, comp_thresholds=comp_thr, min_votes=args.min_votes)
         log(f"check over {len(insp_cams)} cameras took {det.seconds:.2f}s")
         for cname, info in det.components.items():
             if info["flagged"]:
@@ -161,7 +165,7 @@ def main():
         fp_rate = float((pred & ~gt).float().mean())
         res = {
             "scenario": name, "description": desc, "expected": expected, "verdict": v,
-            "correct": (not v.startswith("GEOMETRIC") and "illumination" in v or v == "NO CHANGE")
+            "correct": ((not v.startswith("GEOMETRIC") and "illumination" in v) or v == "NO CHANGE")
                        if expected == "NO FAULT" else v.startswith(expected),
             "pixel_iou": round(inter / union, 3) if gt.any() else None,
             "pixel_recall": round(inter / max(1, int(gt.sum())), 3) if gt.any() else None,

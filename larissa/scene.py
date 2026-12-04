@@ -75,18 +75,29 @@ def sun_direction(azimuth_deg: float = 68.0, elevation_deg: float = 30.0) -> tor
     return torch.tensor([math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)])
 
 
-def build_satellite(fault: str | None = None, sun_azimuth_deg: float = 68.0) -> Scene:
-    """Build the satellite. `fault` is one of None, 'panel_hinge',
-    'antenna_missing', 'mli_discoloration'."""
+def build_satellite(fault: str | None = None, sun_azimuth_deg: float = 68.0,
+                    hinge_deg: float = 22.0, patch_area_frac: float | None = None) -> Scene:
+    """Build the satellite.
+
+    `fault` is one of None, 'panel_hinge', 'starboard_hinge', 'antenna_missing',
+    'mli_discoloration', 'thruster_missing', or 'radiator_degraded'.
+    """
     I = torch.eye(3)
     prims: list[Primitive] = []
 
-    # Bus: gold MLI with a white radiator on -y.
+    # Bus: gold MLI with a white radiator on -y (total surface area 10.08 m^2).
     bus = Primitive("box", torch.tensor([0.0, 0.0, 0.0]), I, torch.tensor([0.6, 0.6, 0.75]), 1, "mli",
                     face_materials={"-y": "radiator"})
     if fault == "mli_discoloration":
         # Degraded blanket patch on the +y face (u = local x, v = local z).
-        bus.patch = ("+y", (-0.38, 0.30, -0.55, 0.15), "mli_degraded")
+        if patch_area_frac is None:
+            bus.patch = ("+y", (-0.38, 0.30, -0.55, 0.15), "mli_degraded")
+        else:
+            side = math.sqrt(patch_area_frac * 10.08)
+            h = side / 2.0
+            bus.patch = ("+y", (-0.04 - h, -0.04 + h, -0.20 - h, -0.20 + h), "mli_degraded")
+    elif fault == "radiator_degraded":
+        bus.patch = ("-y", (-0.35, 0.35, -0.45, 0.25), "mli_degraded")
     prims.append(bus)
 
     # Solar arrays: boom + panel on each side. Panels lie in the x-z plane.
@@ -95,8 +106,8 @@ def build_satellite(fault: str | None = None, sun_azimuth_deg: float = 68.0) -> 
                                torch.tensor([0.3, 0.035, 0.035]), comp, "boom"))
         hinge = torch.tensor([sign * 1.2, 0.0, 0.0])
         R = I
-        if fault == "panel_hinge" and comp == 2:
-            R = _rot("z", 22.0)  # partially deployed hinge, rotated about the vertical axis
+        if (fault == "panel_hinge" and comp == 2) or (fault == "starboard_hinge" and comp == 3):
+            R = _rot("z", hinge_deg)  # partially deployed hinge, rotated about the vertical axis
         offset = torch.tensor([sign * 0.92, 0.0, 0.0])
         prims.append(Primitive("box", hinge + R @ offset, R, torch.tensor([0.9, 0.02, 0.45]), comp, "solar"))
 
@@ -107,7 +118,8 @@ def build_satellite(fault: str | None = None, sun_azimuth_deg: float = 68.0) -> 
         prims.append(Primitive("cyl", torch.tensor([0.05, 0.0, 1.1]), Rd, torch.tensor([0.42, 0.025, 0.0]), 4, "dish"))
 
     # Thruster nozzle underneath.
-    prims.append(Primitive("cyl", torch.tensor([0.0, 0.0, -0.88]), I, torch.tensor([0.16, 0.13, 0.0]), 5, "metal"))
+    if fault != "thruster_missing":
+        prims.append(Primitive("cyl", torch.tensor([0.0, 0.0, -0.88]), I, torch.tensor([0.16, 0.13, 0.0]), 5, "metal"))
 
     return Scene(prims, sun_direction(sun_azimuth_deg))
 
@@ -125,10 +137,12 @@ def _intersect_box(o, d, p: Primitive):
     t1 = (h - ol) * inv
     tmin = torch.minimum(t0, t1)
     tmax = torch.maximum(t0, t1)
-    tnear, axis = tmin.max(dim=1)
-    tfar = tmax.min(dim=1).values
+    tnear, axis_near = tmin.max(dim=1)
+    tfar, axis_far = tmax.min(dim=1)
     hit = (tnear <= tfar) & (tfar > 1e-4)
-    t = torch.where(tnear > 1e-4, tnear, tfar)
+    outside = tnear > 1e-4
+    t = torch.where(outside, tnear, tfar)
+    axis = torch.where(outside, axis_near, axis_far)
     t = torch.where(hit, t, torch.full_like(t, float("inf")))
     pl = ol + t[:, None].clamp(max=1e6) * dl
     nl = torch.zeros_like(ol)
@@ -300,10 +314,15 @@ def _trace(o, d, scene: Scene):
 
 
 @torch.no_grad()
-def render_scene(scene: Scene, cam: Camera, device="cpu", supersample: int = 2):
+def render_scene(scene: Scene, cam: Camera, device="cpu", supersample: int = 2,
+                 specular_scale: float = 1.0, center_labels: bool = False):
     """Returns dict with rgb (H,W,3), depth (H,W), comp (H,W), material (H,W).
 
-    rgb is anti-aliased by supersampling; the label maps use the centre sample."""
+    rgb is anti-aliased by supersampling. By default (`center_labels=False`),
+    label and depth maps take subpixel `(s//2, s//2)` for exact compatibility
+    with Larissa-Synth v1 (note: for even `supersample=2` that subpixel is at
+    offset +0.25 px from pixel center). Set `center_labels=True` to trace exact
+    pixel-center rays for depth, comp, and material when `supersample` is even."""
     hi = replace(cam, fx=cam.fx * supersample, fy=cam.fy * supersample, cx=cam.cx * supersample,
                  cy=cam.cy * supersample, W=cam.W * supersample, H=cam.H * supersample)
     o, d = _camera_rays(hi, device)
@@ -359,9 +378,9 @@ def render_scene(scene: Scene, cam: Camera, device="cpu", supersample: int = 2):
             nn, vv = n_w[mm], view[mm]
             ndl = (nn @ sun).clamp(min=0)[:, None]
             h = sun[None] + vv
-            h = h / h.norm(dim=1, keepdim=True)
+            h = h / h.norm(dim=1, keepdim=True).clamp(min=1e-8)
             spec = ((nn * h).sum(1).clamp(min=0) ** shin)[:, None]
-            out[mm] = alb * (AMBIENT + kd * ndl * lit[mm]) + ks * spec * lit[mm] * ndl.gt(0).float()
+            out[mm] = alb * (AMBIENT + kd * ndl * lit[mm]) + (ks * specular_scale) * spec * lit[mm] * ndl.gt(0).float()
         rgb[m] = out
         comp[m] = p.comp
         mat[m] = mat_ids
@@ -373,10 +392,40 @@ def render_scene(scene: Scene, cam: Camera, device="cpu", supersample: int = 2):
     depth = depth_world * (d @ zdir)
     H, W, s = cam.H, cam.W, supersample
     rgb = rgb.clamp(0, 1).reshape(H, s, W, s, 3).mean((1, 3))
-    centre = s // 2
-    depth = depth.reshape(H, s, W, s)[:, centre, :, centre]
-    comp = comp.reshape(H, s, W, s)[:, centre, :, centre]
-    mat = mat.reshape(H, s, W, s)[:, centre, :, centre]
+    if center_labels and s % 2 == 0:
+        oc, dc = _camera_rays(cam, device)
+        tc, idxc, nlc, plc = _trace(oc, dc, scene)
+        hmc = idxc >= 0
+        comp_c = torch.zeros(oc.shape[0], dtype=torch.long, device=device)
+        mat_c = torch.zeros(oc.shape[0], dtype=torch.long, device=device)
+        for i, p in enumerate(scene.prims):
+            mc = hmc & (idxc == i)
+            if not mc.any():
+                continue
+            mat_ids = torch.full((int(mc.sum()),), MATERIAL_IDS[p.material], device=device)
+            if p.kind == "box":
+                nl_i, pl_i = nlc[mc], plc[mc]
+                for fm, key in _face_key(nl_i):
+                    if key in p.face_materials:
+                        mat_ids[fm] = MATERIAL_IDS[p.face_materials[key]]
+                if p.patch is not None:
+                    key, (u0, u1, v0, v1), pm = p.patch
+                    axis = "xyz".index(key[1])
+                    sgn = 1.0 if key[0] == "+" else -1.0
+                    uax, vax = [a for a in range(3) if a != axis]
+                    inpatch = (nl_i[:, axis] * sgn > 0.5) & (pl_i[:, uax] >= u0) & (pl_i[:, uax] <= u1) & \
+                              (pl_i[:, vax] >= v0) & (pl_i[:, vax] <= v1)
+                    mat_ids[inpatch] = MATERIAL_IDS[pm]
+            comp_c[mc] = p.comp
+            mat_c[mc] = mat_ids
+        depth = (torch.where(hmc, tc, torch.zeros_like(tc)) * (dc @ zdir)).reshape(H, W)
+        comp = comp_c.reshape(H, W)
+        mat = mat_c.reshape(H, W)
+    else:
+        centre = s // 2
+        depth = depth.reshape(H, s, W, s)[:, centre, :, centre]
+        comp = comp.reshape(H, s, W, s)[:, centre, :, centre]
+        mat = mat.reshape(H, s, W, s)[:, centre, :, centre]
     return {"rgb": rgb, "depth": depth, "comp": comp, "material": mat}
 
 

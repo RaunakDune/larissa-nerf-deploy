@@ -10,13 +10,14 @@ Stages (matching the Project Larissa pipeline):
 """
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass, field
 
 import torch
 import torch.nn.functional as F
 
-from .gaussians import GaussianModel, render, SH_C0
+from .gaussians import GaussianModel, render
 from .scene import COMPONENTS, Camera
 
 
@@ -70,17 +71,52 @@ def dilate(mask: torch.Tensor, k: int = 5) -> torch.Tensor:
     return F.max_pool2d(mask.float()[None, None], k, 1, k // 2)[0, 0] > 0.5
 
 
+def exact_quantile(v: torch.Tensor, q: float) -> float:
+    """Deterministic exact linear-interpolated quantile via kthvalue.
+
+    Avoids both PyTorch's 16M-element torch.quantile limit and unseeded random
+    subsampling (which previously activated above 2M pixels, e.g. 5-pass calibration).
+    """
+    v = v.reshape(-1)
+    n = v.numel()
+    if n == 0:
+        return 0.0
+    idx = q * (n - 1)
+    lo = int(math.floor(idx))
+    hi = int(math.ceil(idx))
+    v_lo = torch.kthvalue(v, lo + 1).values.item()
+    if hi == lo:
+        return v_lo
+    v_hi = torch.kthvalue(v, hi + 1).values.item()
+    return v_lo + (idx - lo) * (v_hi - v_lo)
+
+
+def _true_nanmedian(vals: torch.Tensor, valid: torch.Tensor) -> torch.Tensor:
+    """Exact interpolated median over valid entries along dim=1.
+
+    Unlike torch.nanmedian (which returns the lower element for even counts, i.e.
+    the minimum when k=2), this averages the two middle values when k is even.
+    """
+    k = valid.sum(1)
+    rows = torch.arange(vals.shape[0], device=vals.device)
+    srt = torch.sort(torch.where(valid, vals, torch.tensor(float("inf"), device=vals.device)), dim=1).values
+    lo_idx = ((k - 1) // 2).clamp(min=0)
+    hi_idx = (k // 2).clamp(min=0)
+    return 0.5 * (srt[rows, lo_idx] + srt[rows, hi_idx])
+
+
 @torch.no_grad()
 def calibrate_threshold(model: GaussianModel, images, cams, quantile: float = 0.995, margin: float = 1.0,
-                        floor: float = 0.04) -> float:
-    """Threshold set from healthy held-out captures, so it reflects the
-    reconstruction error, sensor noise and pose error of the system itself."""
+                        floor: float = 0.04, shift: int = 2, cached_renders: list[dict] | None = None) -> float:
+    """Threshold set from healthy captures, so it reflects the reconstruction
+    error, sensor noise and pose error of the system itself."""
     vals = []
-    for img, cam in zip(images, cams):
-        d = difference_map(img, render(model, cam)["rgb"])
+    for idx, (img, cam) in enumerate(zip(images, cams)):
+        rend = cached_renders[idx]["rgb"] if cached_renders is not None else render(model, cam)["rgb"]
+        d = difference_map(img, rend, shift=shift)
         vals.append(d.flatten())
     v = torch.cat(vals)
-    q = torch.quantile(v[torch.randperm(len(v))[:2_000_000]] if len(v) > 2_000_000 else v, quantile).item()
+    q = exact_quantile(v, quantile)
     return max(floor, q * margin)
 
 
@@ -103,9 +139,18 @@ class Detection:
 @torch.no_grad()
 def detect(model: GaussianModel, images, cams: list[Camera], tau: float, min_views: int = 2,
            vote_thresh: float = 0.5, comp_thresholds: dict | None = None, comp_min: int = 60,
-           depth_tol: float = 0.08) -> Detection:
-    """`comp_thresholds` maps component name to the flagged fraction that
-    counts as a change (see calibrate_components); without it, 15% is used."""
+           depth_tol: float = 0.08, min_votes: int = 2, shift: int = 2,
+           pixel_index: str = "floor", cached_renders: list[dict] | None = None) -> Detection:
+    """Detect and localize changes onto baseline Gaussians.
+
+    `comp_thresholds` maps component name to the flagged fraction that counts as
+    a change (see calibrate_components); without it, 15% is used.
+    `min_votes` sets the minimum number of cameras that must vote changed for a
+    Gaussian to be flagged (setting `min_votes=2` prevents a single camera's
+    rendering artifact from flagging a Gaussian seen by only two cameras).
+    `pixel_index` is 'floor' (exact inverse of the pixel-center j+0.5 convention)
+    or 'round' (legacy v1 behavior).
+    """
     t0 = time.time()
     dev = model.means.device
     N = len(model)
@@ -113,9 +158,9 @@ def detect(model: GaussianModel, images, cams: list[Camera], tau: float, min_vie
     visible = torch.zeros(N, device=dev)
     det = Detection(tau=tau)
     unexplained = 0
-    for img, cam in zip(images, cams):
-        out = render(model, cam)
-        d = difference_map(img, out["rgb"])
+    for idx, (img, cam) in enumerate(zip(images, cams)):
+        out = cached_renders[idx] if cached_renders is not None else render(model, cam)
+        d = difference_map(img, out["rgb"], shift=shift)
         mask = binary_open(d > tau)
         det.masks.append(mask.cpu())
         det.dmaps.append(d.cpu())
@@ -126,8 +171,14 @@ def detect(model: GaussianModel, images, cams: list[Camera], tau: float, min_vie
         unexplained += int((mask & empty).sum())
         det.empty.append(empty.cpu())
         # vote: is each Gaussian on the visible surface, and is its pixel changed?
-        u = out["u"].round().long()
-        v = out["v"].round().long()
+        if pixel_index == "floor":
+            u = torch.floor(out["u"]).long()
+            v = torch.floor(out["v"]).long()
+        elif pixel_index == "round":
+            u = out["u"].round().long()
+            v = out["v"].round().long()
+        else:
+            raise ValueError(f"Unknown pixel_index={pixel_index!r}; expected 'floor' or 'round'")
         inside = out["visible"] & (u >= 0) & (u < cam.W) & (v >= 0) & (v < cam.H)
         uu, vv = u.clamp(0, cam.W - 1), v.clamp(0, cam.H - 1)
         surf_depth = out["depth"][vv, uu]
@@ -139,7 +190,7 @@ def detect(model: GaussianModel, images, cams: list[Camera], tau: float, min_vie
         changed += (on_surface & mk).float()
     det.n_vis = visible.cpu()
     det.score = (changed / visible.clamp(min=1)).cpu()
-    det.flagged = (visible >= min_views).cpu() & (det.score >= vote_thresh)
+    det.flagged = (visible >= min_views).cpu() & (changed >= min_votes).cpu() & (det.score >= vote_thresh)
     det.unexplained_px = unexplained
     comps = model.comp.cpu()
     for cid, name in COMPONENTS.items():
@@ -159,12 +210,16 @@ def detect(model: GaussianModel, images, cams: list[Camera], tau: float, min_vie
 
 @torch.no_grad()
 def calibrate_components(model: GaussianModel, images, cams, tau: float, factor: float = 3.0,
-                         offset: float = 0.02) -> dict:
-    """Per-component alarm level from healthy held-out captures: a component
-    counts as changed only if its flagged fraction clearly exceeds what the
-    healthy satellite produces (rendering error around glints, fine texture)."""
-    det = detect(model, images, cams, tau)
-    return {name: max(factor * c["fraction"], c["fraction"] + offset) for name, c in det.components.items()}
+                         offset: float = 0.02, **detect_kwargs) -> dict:
+    """Per-component alarm level from healthy captures: a component counts as
+    changed only if its flagged fraction clearly exceeds what the healthy
+    satellite produces (rendering error around glints, fine texture)."""
+    det = detect(model, images, cams, tau, **detect_kwargs)
+    levels = {}
+    for name, c in det.components.items():
+        frac = c["flagged"] / max(1, c["evaluated"])
+        levels[name] = max(factor * frac, frac + offset)
+    return levels
 
 
 def _footprints(det: Detection, sel: torch.Tensor, H: int, W: int, grow: int = 21):
@@ -215,6 +270,8 @@ def classify_components(model: GaussianModel, images, cams, det: Detection, blac
         t0 = time.time()
         fl = det.flagged & (comps == info["id"])
         idx = torch.nonzero(fl).squeeze(1)
+        if idx.numel() == 0:
+            continue
         obs = torch.full((len(idx), len(images), 3), float("nan"))
         base = torch.full_like(obs, float("nan"))
         for vi, (u, v, on) in enumerate(det.proj):
@@ -226,6 +283,8 @@ def classify_components(model: GaussianModel, images, cams, det: Detection, blac
             base[vis, vi] = base_imgs[vi][vv, uu]
         nvis = (~torch.isnan(obs[..., 0])).sum(1)
         ok = nvis >= 2
+        if not ok.any():
+            continue
         obs, base = obs[ok], base[ok]
         lo, lb = _lum(torch.nan_to_num(obs, nan=0.0)), _lum(torch.nan_to_num(base, nan=0.0))
         valid = ~torch.isnan(obs[..., 0])
@@ -240,8 +299,7 @@ def classify_components(model: GaussianModel, images, cams, det: Detection, blac
             lo_ = srt[rows, trim]
             hi_ = srt[rows, (k - 1 - trim).clamp(min=0)]
             return hi_ - lo_
-        med = lambda l: torch.nanmedian(torch.where(valid, l, torch.tensor(float("nan"))), dim=1).values
-        vanished = (med(lo) < black) & (med(lb) > lit)
+        vanished = (_true_nanmedian(lo, valid) < black) & (_true_nanmedian(lb, valid) > lit)
         inconsistent = spread(lo) > spread(lb) + spread_margin
         n = max(1, int(ok.sum()))
         v_share = float(vanished.float().sum()) / n

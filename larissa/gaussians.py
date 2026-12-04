@@ -17,6 +17,22 @@ from .scene import Camera
 
 SH_C0 = 0.28209479177387814
 SH_C1 = 0.4886025119029199
+SH_C2 = (
+    1.0925484305920792,
+    -1.0925484305920792,
+    0.31539156525252005,
+    -1.0925484305920792,
+    0.5462742152960396,
+)
+SH_C3 = (
+    -0.5900435899266435,
+    2.890611442640554,
+    -0.4570457994644658,
+    0.3731763325901154,
+    -0.4570457994644658,
+    1.445305721320277,
+    -0.5900435899266435,
+)
 
 
 @dataclass
@@ -25,7 +41,7 @@ class GaussianModel:
     log_scales: torch.Tensor  # (N,3)
     quats: torch.Tensor       # (N,4) wxyz, unnormalized
     opacity_logit: torch.Tensor  # (N,)
-    sh: torch.Tensor          # (N,4,3) degree-1 spherical harmonics
+    sh: torch.Tensor          # (N,K,3) spherical harmonics (K = (deg+1)^2 in {1, 4, 9, 16})
     comp: torch.Tensor        # (N,) component label (not optimized)
 
     def params(self):
@@ -59,9 +75,33 @@ def quat_to_rot(q: torch.Tensor) -> torch.Tensor:
 
 
 def sh_to_rgb(sh: torch.Tensor, dirs: torch.Tensor) -> torch.Tensor:
-    """sh (N,4,3), dirs (N,3) unit vectors from camera to Gaussian."""
+    """Evaluate real spherical harmonics (degree 0..3).
+
+    sh: (N, K, 3) with K in {1, 4, 9, 16}; dirs: (N, 3) unit vectors from camera to Gaussian.
+    """
+    k = sh.shape[1]
     x, y, z = dirs.unbind(1)
-    c = SH_C0 * sh[:, 0] + SH_C1 * (-y[:, None] * sh[:, 1] + z[:, None] * sh[:, 2] - x[:, None] * sh[:, 3])
+    c = SH_C0 * sh[:, 0]
+    if k >= 4:
+        c = c + SH_C1 * (-y[:, None] * sh[:, 1] + z[:, None] * sh[:, 2] - x[:, None] * sh[:, 3])
+    if k >= 9:
+        xx, yy, zz = x * x, y * y, z * z
+        xy, yz, xz = x * y, y * z, x * z
+        c = (c
+             + SH_C2[0] * xy[:, None] * sh[:, 4]
+             + SH_C2[1] * yz[:, None] * sh[:, 5]
+             + SH_C2[2] * (2.0 * zz - xx - yy)[:, None] * sh[:, 6]
+             + SH_C2[3] * xz[:, None] * sh[:, 7]
+             + SH_C2[4] * (xx - yy)[:, None] * sh[:, 8])
+    if k >= 16:
+        c = (c
+             + SH_C3[0] * (y * (3.0 * xx - yy))[:, None] * sh[:, 9]
+             + SH_C3[1] * (xy * z)[:, None] * sh[:, 10]
+             + SH_C3[2] * (y * (4.0 * zz - xx - yy))[:, None] * sh[:, 11]
+             + SH_C3[3] * (z * (2.0 * zz - 3.0 * xx - 3.0 * yy))[:, None] * sh[:, 12]
+             + SH_C3[4] * (x * (4.0 * zz - xx - yy))[:, None] * sh[:, 13]
+             + SH_C3[5] * (z * (xx - yy))[:, None] * sh[:, 14]
+             + SH_C3[6] * (x * (xx - 3.0 * yy))[:, None] * sh[:, 15])
     return (c + 0.5).clamp(min=0.0)
 
 
@@ -242,7 +282,7 @@ def psnr(a: torch.Tensor, b: torch.Tensor) -> float:
 # Initialization and training
 # ---------------------------------------------------------------------------
 def init_from_views(views: list[dict], cams: list[Camera], stride: int = 3, voxel: float = 0.02,
-                    max_points: int = 60_000, seed: int = 0, device="cpu") -> GaussianModel:
+                    max_points: int = 60_000, seed: int = 0, device="cpu", sh_degree: int = 1) -> GaussianModel:
     """Initialize Gaussians from back-projected depth of the capture views.
 
     This plays the role of the structure-from-motion point cloud in a real
@@ -279,7 +319,9 @@ def init_from_views(views: list[dict], cams: list[Camera], stride: int = 3, voxe
         sel = torch.randperm(len(pts), generator=g)[:max_points]
         pts, cols, comps = pts[sel], cols[sel], comps[sel]
     n = len(pts)
-    sh = torch.zeros(n, 4, 3)
+    if sh_degree not in (0, 1, 2, 3):
+        raise ValueError(f"sh_degree must be in (0, 1, 2, 3), got {sh_degree}")
+    sh = torch.zeros(n, (sh_degree + 1) ** 2, 3)
     sh[:, 0] = rgb_to_sh_dc(cols.clamp(0.02, 0.98))
     model = GaussianModel(
         means=pts.clone(),

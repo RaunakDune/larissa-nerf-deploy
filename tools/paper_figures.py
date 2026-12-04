@@ -63,7 +63,6 @@ def main():
     with torch.no_grad():
         col = torch.tensor([COMP_COLORS[int(c)] for c in model.comp.cpu()], dtype=torch.float32, device=dev)
         gs = render(model, ov, colors_override=col)["rgb"].clamp(0, 1).cpu().numpy()
-        dirs = model.means - ov.center.to(dev)
         rgb_gs = render(model, ov)["rgb"].clamp(0, 1).cpu().numpy()
     box = (40, 300, 20, 300)
     fig, ax = plt.subplots(1, 4, figsize=(7.0, 2.25), dpi=300)

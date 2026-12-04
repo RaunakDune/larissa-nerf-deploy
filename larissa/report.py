@@ -15,11 +15,6 @@ def _np(x):
     return x.detach().cpu().numpy() if hasattr(x, "detach") else np.asarray(x)
 
 
-def _crop_box(panels):
-    """Common crop around the satellite so details are visible."""
-    return None
-
-
 def scenario_figure(panels, path: Path):
     n = len(panels)
     cols = ["Inspection image", "Baseline rendered\nat same pose", "Detected change\n(red) vs truth (cyan outline)",

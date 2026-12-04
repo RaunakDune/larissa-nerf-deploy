@@ -1,0 +1,2371 @@
+{
+ "offsets": [
+  {
+   "delta": 0.0,
+   "method": "3dgs_orig",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.426,
+    "antenna_missing": 0.5345,
+    "mli_discoloration": 0.662
+   },
+   "recall": {
+    "panel_hinge": 0.7248,
+    "antenna_missing": 0.9433,
+    "mli_discoloration": 0.9958
+   },
+   "healthy_fp_rate": 0.00091
+  },
+  {
+   "delta": 0.0,
+   "method": "3dgs_k1_true",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.426,
+    "antenna_missing": 0.5345,
+    "mli_discoloration": 0.662
+   },
+   "recall": {
+    "panel_hinge": 0.7248,
+    "antenna_missing": 0.9433,
+    "mli_discoloration": 0.9958
+   },
+   "healthy_fp_rate": 0.00091
+  },
+  {
+   "delta": 0.0,
+   "method": "3dgs_mv2",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.426,
+    "antenna_missing": 0.5345,
+    "mli_discoloration": 0.662
+   },
+   "recall": {
+    "panel_hinge": 0.7248,
+    "antenna_missing": 0.9433,
+    "mli_discoloration": 0.9958
+   },
+   "healthy_fp_rate": 0.00091
+  },
+  {
+   "delta": 0.0,
+   "method": "3dgs_mv2_k1",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.426,
+    "antenna_missing": 0.5345,
+    "mli_discoloration": 0.662
+   },
+   "recall": {
+    "panel_hinge": 0.7248,
+    "antenna_missing": 0.9433,
+    "mli_discoloration": 0.9958
+   },
+   "healthy_fp_rate": 0.00091
+  },
+  {
+   "delta": 0.0,
+   "method": "ref2d_s4",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4044,
+    "antenna_missing": 0.5543,
+    "mli_discoloration": 0.8732
+   },
+   "recall": {
+    "panel_hinge": 0.6497,
+    "antenna_missing": 0.8688,
+    "mli_discoloration": 0.9651
+   },
+   "healthy_fp_rate": 4e-05
+  },
+  {
+   "delta": 0.0,
+   "method": "warp2d_s4",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4044,
+    "antenna_missing": 0.5543,
+    "mli_discoloration": 0.8732
+   },
+   "recall": {
+    "panel_hinge": 0.6497,
+    "antenna_missing": 0.8688,
+    "mli_discoloration": 0.9651
+   },
+   "healthy_fp_rate": 4e-05
+  },
+  {
+   "delta": 0.0,
+   "method": "warp2d_s6",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3569,
+    "antenna_missing": 0.564,
+    "mli_discoloration": 0.8238
+   },
+   "recall": {
+    "panel_hinge": 0.5483,
+    "antenna_missing": 0.7989,
+    "mli_discoloration": 0.8626
+   },
+   "healthy_fp_rate": 1e-05
+  },
+  {
+   "delta": 0.0,
+   "method": "warp2d_percam",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4285,
+    "antenna_missing": 0.5369,
+    "mli_discoloration": 0.7821
+   },
+   "recall": {
+    "panel_hinge": 0.7313,
+    "antenna_missing": 0.9237,
+    "mli_discoloration": 0.9945
+   },
+   "healthy_fp_rate": 0.00026
+  },
+  {
+   "delta": 0.0,
+   "method": "reflib_10",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4298,
+    "antenna_missing": 0.5366,
+    "mli_discoloration": 0.7702
+   },
+   "recall": {
+    "panel_hinge": 0.7329,
+    "antenna_missing": 0.9238,
+    "mli_discoloration": 0.9939
+   },
+   "healthy_fp_rate": 0.00037
+  },
+  {
+   "delta": 0.5,
+   "method": "3dgs_orig",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4238,
+    "antenna_missing": 0.5369,
+    "mli_discoloration": 0.6685
+   },
+   "recall": {
+    "panel_hinge": 0.723,
+    "antenna_missing": 0.9437,
+    "mli_discoloration": 0.996
+   },
+   "healthy_fp_rate": 0.00088
+  },
+  {
+   "delta": 0.5,
+   "method": "3dgs_k1_true",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4238,
+    "antenna_missing": 0.5369,
+    "mli_discoloration": 0.6685
+   },
+   "recall": {
+    "panel_hinge": 0.723,
+    "antenna_missing": 0.9437,
+    "mli_discoloration": 0.996
+   },
+   "healthy_fp_rate": 0.00088
+  },
+  {
+   "delta": 0.5,
+   "method": "3dgs_mv2",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4238,
+    "antenna_missing": 0.5369,
+    "mli_discoloration": 0.6685
+   },
+   "recall": {
+    "panel_hinge": 0.723,
+    "antenna_missing": 0.9437,
+    "mli_discoloration": 0.996
+   },
+   "healthy_fp_rate": 0.00088
+  },
+  {
+   "delta": 0.5,
+   "method": "3dgs_mv2_k1",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4238,
+    "antenna_missing": 0.5369,
+    "mli_discoloration": 0.6685
+   },
+   "recall": {
+    "panel_hinge": 0.723,
+    "antenna_missing": 0.9437,
+    "mli_discoloration": 0.996
+   },
+   "healthy_fp_rate": 0.00088
+  },
+  {
+   "delta": 0.5,
+   "method": "ref2d_s4",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3993,
+    "antenna_missing": 0.5595,
+    "mli_discoloration": 0.8626
+   },
+   "recall": {
+    "panel_hinge": 0.6363,
+    "antenna_missing": 0.8715,
+    "mli_discoloration": 0.9615
+   },
+   "healthy_fp_rate": 6e-05
+  },
+  {
+   "delta": 0.5,
+   "method": "warp2d_s4",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4013,
+    "antenna_missing": 0.5578,
+    "mli_discoloration": 0.8643
+   },
+   "recall": {
+    "panel_hinge": 0.6403,
+    "antenna_missing": 0.8706,
+    "mli_discoloration": 0.9616
+   },
+   "healthy_fp_rate": 5e-05
+  },
+  {
+   "delta": 0.5,
+   "method": "warp2d_s6",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3499,
+    "antenna_missing": 0.5697,
+    "mli_discoloration": 0.8209
+   },
+   "recall": {
+    "panel_hinge": 0.5343,
+    "antenna_missing": 0.8013,
+    "mli_discoloration": 0.863
+   },
+   "healthy_fp_rate": 2e-05
+  },
+  {
+   "delta": 0.5,
+   "method": "warp2d_percam",
+   "tau_mean": 0.0402,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4242,
+    "antenna_missing": 0.5279,
+    "mli_discoloration": 0.7741
+   },
+   "recall": {
+    "panel_hinge": 0.7231,
+    "antenna_missing": 0.9191,
+    "mli_discoloration": 0.9928
+   },
+   "healthy_fp_rate": 0.0003
+  },
+  {
+   "delta": 0.5,
+   "method": "reflib_10",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4244,
+    "antenna_missing": 0.5386,
+    "mli_discoloration": 0.7585
+   },
+   "recall": {
+    "panel_hinge": 0.7233,
+    "antenna_missing": 0.9238,
+    "mli_discoloration": 0.995
+   },
+   "healthy_fp_rate": 0.00037
+  },
+  {
+   "delta": 1.0,
+   "method": "3dgs_orig",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4258,
+    "antenna_missing": 0.5461,
+    "mli_discoloration": 0.6833
+   },
+   "recall": {
+    "panel_hinge": 0.7213,
+    "antenna_missing": 0.9452,
+    "mli_discoloration": 0.996
+   },
+   "healthy_fp_rate": 0.00077
+  },
+  {
+   "delta": 1.0,
+   "method": "3dgs_k1_true",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 19,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 19,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4258,
+    "antenna_missing": 0.5461,
+    "mli_discoloration": 0.6833
+   },
+   "recall": {
+    "panel_hinge": 0.7213,
+    "antenna_missing": 0.9452,
+    "mli_discoloration": 0.996
+   },
+   "healthy_fp_rate": 0.00077
+  },
+  {
+   "delta": 1.0,
+   "method": "3dgs_mv2",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4258,
+    "antenna_missing": 0.5461,
+    "mli_discoloration": 0.6833
+   },
+   "recall": {
+    "panel_hinge": 0.7213,
+    "antenna_missing": 0.9452,
+    "mli_discoloration": 0.996
+   },
+   "healthy_fp_rate": 0.00077
+  },
+  {
+   "delta": 1.0,
+   "method": "3dgs_mv2_k1",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4258,
+    "antenna_missing": 0.5461,
+    "mli_discoloration": 0.6833
+   },
+   "recall": {
+    "panel_hinge": 0.7213,
+    "antenna_missing": 0.9452,
+    "mli_discoloration": 0.996
+   },
+   "healthy_fp_rate": 0.00077
+  },
+  {
+   "delta": 1.0,
+   "method": "ref2d_s4",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3877,
+    "antenna_missing": 0.5578,
+    "mli_discoloration": 0.8613
+   },
+   "recall": {
+    "panel_hinge": 0.6128,
+    "antenna_missing": 0.8733,
+    "mli_discoloration": 0.9637
+   },
+   "healthy_fp_rate": 7e-05
+  },
+  {
+   "delta": 1.0,
+   "method": "warp2d_s4",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3962,
+    "antenna_missing": 0.5542,
+    "mli_discoloration": 0.8531
+   },
+   "recall": {
+    "panel_hinge": 0.628,
+    "antenna_missing": 0.8718,
+    "mli_discoloration": 0.9639
+   },
+   "healthy_fp_rate": 8e-05
+  },
+  {
+   "delta": 1.0,
+   "method": "warp2d_s6",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3435,
+    "antenna_missing": 0.5681,
+    "mli_discoloration": 0.8184
+   },
+   "recall": {
+    "panel_hinge": 0.5197,
+    "antenna_missing": 0.8029,
+    "mli_discoloration": 0.8637
+   },
+   "healthy_fp_rate": 2e-05
+  },
+  {
+   "delta": 1.0,
+   "method": "warp2d_percam",
+   "tau_mean": 0.0423,
+   "faults": 60,
+   "healthy": 19,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 19,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.418,
+    "antenna_missing": 0.4858,
+    "mli_discoloration": 0.6245
+   },
+   "recall": {
+    "panel_hinge": 0.7095,
+    "antenna_missing": 0.8956,
+    "mli_discoloration": 0.9869
+   },
+   "healthy_fp_rate": 0.00122
+  },
+  {
+   "delta": 1.0,
+   "method": "reflib_10",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4212,
+    "antenna_missing": 0.5031,
+    "mli_discoloration": 0.6541
+   },
+   "recall": {
+    "panel_hinge": 0.7173,
+    "antenna_missing": 0.9211,
+    "mli_discoloration": 0.9946
+   },
+   "healthy_fp_rate": 0.00105
+  },
+  {
+   "delta": 2.0,
+   "method": "3dgs_orig",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4277,
+    "antenna_missing": 0.5387,
+    "mli_discoloration": 0.6878
+   },
+   "recall": {
+    "panel_hinge": 0.7233,
+    "antenna_missing": 0.945,
+    "mli_discoloration": 0.9956
+   },
+   "healthy_fp_rate": 0.00069
+  },
+  {
+   "delta": 2.0,
+   "method": "3dgs_k1_true",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 18,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 18,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4277,
+    "antenna_missing": 0.5387,
+    "mli_discoloration": 0.6878
+   },
+   "recall": {
+    "panel_hinge": 0.7233,
+    "antenna_missing": 0.945,
+    "mli_discoloration": 0.9956
+   },
+   "healthy_fp_rate": 0.00069
+  },
+  {
+   "delta": 2.0,
+   "method": "3dgs_mv2",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 19,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 19
+   },
+   "iou": {
+    "panel_hinge": 0.4277,
+    "antenna_missing": 0.5387,
+    "mli_discoloration": 0.6878
+   },
+   "recall": {
+    "panel_hinge": 0.7233,
+    "antenna_missing": 0.945,
+    "mli_discoloration": 0.9956
+   },
+   "healthy_fp_rate": 0.00069
+  },
+  {
+   "delta": 2.0,
+   "method": "3dgs_mv2_k1",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 19,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 19
+   },
+   "iou": {
+    "panel_hinge": 0.4277,
+    "antenna_missing": 0.5387,
+    "mli_discoloration": 0.6878
+   },
+   "recall": {
+    "panel_hinge": 0.7233,
+    "antenna_missing": 0.945,
+    "mli_discoloration": 0.9956
+   },
+   "healthy_fp_rate": 0.00069
+  },
+  {
+   "delta": 2.0,
+   "method": "ref2d_s4",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3519,
+    "antenna_missing": 0.485,
+    "mli_discoloration": 0.6747
+   },
+   "recall": {
+    "panel_hinge": 0.5647,
+    "antenna_missing": 0.8718,
+    "mli_discoloration": 0.9631
+   },
+   "healthy_fp_rate": 0.00118
+  },
+  {
+   "delta": 2.0,
+   "method": "warp2d_s4",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3711,
+    "antenna_missing": 0.4795,
+    "mli_discoloration": 0.6698
+   },
+   "recall": {
+    "panel_hinge": 0.5982,
+    "antenna_missing": 0.8689,
+    "mli_discoloration": 0.9629
+   },
+   "healthy_fp_rate": 0.00125
+  },
+  {
+   "delta": 2.0,
+   "method": "warp2d_s6",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3248,
+    "antenna_missing": 0.5493,
+    "mli_discoloration": 0.7973
+   },
+   "recall": {
+    "panel_hinge": 0.4914,
+    "antenna_missing": 0.7993,
+    "mli_discoloration": 0.8594
+   },
+   "healthy_fp_rate": 0.00015
+  },
+  {
+   "delta": 2.0,
+   "method": "warp2d_percam",
+   "tau_mean": 0.0684,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3478,
+    "antenna_missing": 0.3837,
+    "mli_discoloration": 0.4768
+   },
+   "recall": {
+    "panel_hinge": 0.5778,
+    "antenna_missing": 0.7802,
+    "mli_discoloration": 0.8747
+   },
+   "healthy_fp_rate": 0.0023
+  },
+  {
+   "delta": 2.0,
+   "method": "reflib_10",
+   "tau_mean": 0.0422,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 17,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 17
+   },
+   "iou": {
+    "panel_hinge": 0.3862,
+    "antenna_missing": 0.3663,
+    "mli_discoloration": 0.4078
+   },
+   "recall": {
+    "panel_hinge": 0.6811,
+    "antenna_missing": 0.9144,
+    "mli_discoloration": 0.9937
+   },
+   "healthy_fp_rate": 0.00434
+  },
+  {
+   "delta": 3.0,
+   "method": "3dgs_orig",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 19,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 19
+   },
+   "iou": {
+    "panel_hinge": 0.4274,
+    "antenna_missing": 0.5422,
+    "mli_discoloration": 0.7083
+   },
+   "recall": {
+    "panel_hinge": 0.7225,
+    "antenna_missing": 0.9447,
+    "mli_discoloration": 0.995
+   },
+   "healthy_fp_rate": 0.00078
+  },
+  {
+   "delta": 3.0,
+   "method": "3dgs_k1_true",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 19,
+   "sun": 19,
+   "by_scenario": {
+    "healthy_control": 19,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 19
+   },
+   "iou": {
+    "panel_hinge": 0.4274,
+    "antenna_missing": 0.5422,
+    "mli_discoloration": 0.7083
+   },
+   "recall": {
+    "panel_hinge": 0.7225,
+    "antenna_missing": 0.9447,
+    "mli_discoloration": 0.995
+   },
+   "healthy_fp_rate": 0.00078
+  },
+  {
+   "delta": 3.0,
+   "method": "3dgs_mv2",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 19,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 19
+   },
+   "iou": {
+    "panel_hinge": 0.4274,
+    "antenna_missing": 0.5422,
+    "mli_discoloration": 0.7083
+   },
+   "recall": {
+    "panel_hinge": 0.7225,
+    "antenna_missing": 0.9447,
+    "mli_discoloration": 0.995
+   },
+   "healthy_fp_rate": 0.00078
+  },
+  {
+   "delta": 3.0,
+   "method": "3dgs_mv2_k1",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 19,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 19
+   },
+   "iou": {
+    "panel_hinge": 0.4274,
+    "antenna_missing": 0.5422,
+    "mli_discoloration": 0.7083
+   },
+   "recall": {
+    "panel_hinge": 0.7225,
+    "antenna_missing": 0.9447,
+    "mli_discoloration": 0.995
+   },
+   "healthy_fp_rate": 0.00078
+  },
+  {
+   "delta": 3.0,
+   "method": "ref2d_s4",
+   "tau_mean": 0.0433,
+   "faults": 60,
+   "healthy": 19,
+   "sun": 10,
+   "by_scenario": {
+    "healthy_control": 19,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 10
+   },
+   "iou": {
+    "panel_hinge": 0.2997,
+    "antenna_missing": 0.3588,
+    "mli_discoloration": 0.3973
+   },
+   "recall": {
+    "panel_hinge": 0.4975,
+    "antenna_missing": 0.8623,
+    "mli_discoloration": 0.9506
+   },
+   "healthy_fp_rate": 0.00488
+  },
+  {
+   "delta": 3.0,
+   "method": "warp2d_s4",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 19,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 19,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.3409,
+    "antenna_missing": 0.3798,
+    "mli_discoloration": 0.4288
+   },
+   "recall": {
+    "panel_hinge": 0.5665,
+    "antenna_missing": 0.8692,
+    "mli_discoloration": 0.9587
+   },
+   "healthy_fp_rate": 0.00407
+  },
+  {
+   "delta": 3.0,
+   "method": "warp2d_s6",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.295,
+    "antenna_missing": 0.4385,
+    "mli_discoloration": 0.5202
+   },
+   "recall": {
+    "panel_hinge": 0.4629,
+    "antenna_missing": 0.7996,
+    "mli_discoloration": 0.8575
+   },
+   "healthy_fp_rate": 0.00217
+  },
+  {
+   "delta": 3.0,
+   "method": "warp2d_percam",
+   "tau_mean": 0.1021,
+   "faults": 60,
+   "healthy": 19,
+   "sun": 19,
+   "by_scenario": {
+    "healthy_control": 19,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 19
+   },
+   "iou": {
+    "panel_hinge": 0.2816,
+    "antenna_missing": 0.358,
+    "mli_discoloration": 0.3934
+   },
+   "recall": {
+    "panel_hinge": 0.4685,
+    "antenna_missing": 0.7514,
+    "mli_discoloration": 0.7831
+   },
+   "healthy_fp_rate": 0.00328
+  },
+  {
+   "delta": 3.0,
+   "method": "reflib_10",
+   "tau_mean": 0.0768,
+   "faults": 59,
+   "healthy": 20,
+   "sun": 4,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 19,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 4
+   },
+   "iou": {
+    "panel_hinge": 0.2683,
+    "antenna_missing": 0.3023,
+    "mli_discoloration": 0.3928
+   },
+   "recall": {
+    "panel_hinge": 0.4349,
+    "antenna_missing": 0.7247,
+    "mli_discoloration": 0.9303
+   },
+   "healthy_fp_rate": 0.00493
+  },
+  {
+   "delta": 5.0,
+   "method": "3dgs_orig",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 16,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 16
+   },
+   "iou": {
+    "panel_hinge": 0.4294,
+    "antenna_missing": 0.5251,
+    "mli_discoloration": 0.7035
+   },
+   "recall": {
+    "panel_hinge": 0.7235,
+    "antenna_missing": 0.9441,
+    "mli_discoloration": 0.9948
+   },
+   "healthy_fp_rate": 0.00075
+  },
+  {
+   "delta": 5.0,
+   "method": "3dgs_k1_true",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 12,
+   "sun": 17,
+   "by_scenario": {
+    "healthy_control": 12,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 17
+   },
+   "iou": {
+    "panel_hinge": 0.4294,
+    "antenna_missing": 0.5251,
+    "mli_discoloration": 0.7035
+   },
+   "recall": {
+    "panel_hinge": 0.7235,
+    "antenna_missing": 0.9441,
+    "mli_discoloration": 0.9948
+   },
+   "healthy_fp_rate": 0.00075
+  },
+  {
+   "delta": 5.0,
+   "method": "3dgs_mv2",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4294,
+    "antenna_missing": 0.5251,
+    "mli_discoloration": 0.7035
+   },
+   "recall": {
+    "panel_hinge": 0.7235,
+    "antenna_missing": 0.9441,
+    "mli_discoloration": 0.9948
+   },
+   "healthy_fp_rate": 0.00075
+  },
+  {
+   "delta": 5.0,
+   "method": "3dgs_mv2_k1",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4294,
+    "antenna_missing": 0.5251,
+    "mli_discoloration": 0.7035
+   },
+   "recall": {
+    "panel_hinge": 0.7235,
+    "antenna_missing": 0.9441,
+    "mli_discoloration": 0.9948
+   },
+   "healthy_fp_rate": 0.00075
+  },
+  {
+   "delta": 5.0,
+   "method": "ref2d_s4",
+   "tau_mean": 0.147,
+   "faults": 42,
+   "healthy": 20,
+   "sun": 8,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 2,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 8
+   },
+   "iou": {
+    "panel_hinge": 0.1167,
+    "antenna_missing": 0.2944,
+    "mli_discoloration": 0.165
+   },
+   "recall": {
+    "panel_hinge": 0.1513,
+    "antenna_missing": 0.5789,
+    "mli_discoloration": 0.394
+   },
+   "healthy_fp_rate": 0.00469
+  },
+  {
+   "delta": 5.0,
+   "method": "warp2d_s4",
+   "tau_mean": 0.0833,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 19,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 19
+   },
+   "iou": {
+    "panel_hinge": 0.1928,
+    "antenna_missing": 0.2845,
+    "mli_discoloration": 0.3198
+   },
+   "recall": {
+    "panel_hinge": 0.2996,
+    "antenna_missing": 0.6386,
+    "mli_discoloration": 0.7752
+   },
+   "healthy_fp_rate": 0.00476
+  },
+  {
+   "delta": 5.0,
+   "method": "warp2d_s6",
+   "tau_mean": 0.0473,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 12,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 12
+   },
+   "iou": {
+    "panel_hinge": 0.2279,
+    "antenna_missing": 0.3256,
+    "mli_discoloration": 0.3358
+   },
+   "recall": {
+    "panel_hinge": 0.367,
+    "antenna_missing": 0.7571,
+    "mli_discoloration": 0.8141
+   },
+   "healthy_fp_rate": 0.0049
+  },
+  {
+   "delta": 5.0,
+   "method": "warp2d_percam",
+   "tau_mean": 0.1622,
+   "faults": 58,
+   "healthy": 18,
+   "sun": 18,
+   "by_scenario": {
+    "healthy_control": 18,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 18,
+    "sun_shift_control": 18
+   },
+   "iou": {
+    "panel_hinge": 0.2026,
+    "antenna_missing": 0.3103,
+    "mli_discoloration": 0.3028
+   },
+   "recall": {
+    "panel_hinge": 0.2941,
+    "antenna_missing": 0.6528,
+    "mli_discoloration": 0.6256
+   },
+   "healthy_fp_rate": 0.00371
+  },
+  {
+   "delta": 5.0,
+   "method": "reflib_10",
+   "tau_mean": 0.1888,
+   "faults": 37,
+   "healthy": 20,
+   "sun": 2,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 17,
+    "sun_shift_control": 2
+   },
+   "iou": {
+    "panel_hinge": 0.1414,
+    "antenna_missing": 0.254,
+    "mli_discoloration": 0.1121
+   },
+   "recall": {
+    "panel_hinge": 0.1782,
+    "antenna_missing": 0.5079,
+    "mli_discoloration": 0.2712
+   },
+   "healthy_fp_rate": 0.0048
+  },
+  {
+   "delta": 10.0,
+   "method": "3dgs_orig",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 14,
+   "sun": 7,
+   "by_scenario": {
+    "healthy_control": 14,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 7
+   },
+   "iou": {
+    "panel_hinge": 0.4239,
+    "antenna_missing": 0.4242,
+    "mli_discoloration": 0.5118
+   },
+   "recall": {
+    "panel_hinge": 0.7173,
+    "antenna_missing": 0.9424,
+    "mli_discoloration": 0.9923
+   },
+   "healthy_fp_rate": 0.00314
+  },
+  {
+   "delta": 10.0,
+   "method": "3dgs_k1_true",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 14,
+   "sun": 7,
+   "by_scenario": {
+    "healthy_control": 14,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 7
+   },
+   "iou": {
+    "panel_hinge": 0.4239,
+    "antenna_missing": 0.4242,
+    "mli_discoloration": 0.5118
+   },
+   "recall": {
+    "panel_hinge": 0.7173,
+    "antenna_missing": 0.9424,
+    "mli_discoloration": 0.9923
+   },
+   "healthy_fp_rate": 0.00314
+  },
+  {
+   "delta": 10.0,
+   "method": "3dgs_mv2",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 14,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 14
+   },
+   "iou": {
+    "panel_hinge": 0.4239,
+    "antenna_missing": 0.4242,
+    "mli_discoloration": 0.5118
+   },
+   "recall": {
+    "panel_hinge": 0.7173,
+    "antenna_missing": 0.9424,
+    "mli_discoloration": 0.9923
+   },
+   "healthy_fp_rate": 0.00314
+  },
+  {
+   "delta": 10.0,
+   "method": "3dgs_mv2_k1",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 14,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 14
+   },
+   "iou": {
+    "panel_hinge": 0.4239,
+    "antenna_missing": 0.4242,
+    "mli_discoloration": 0.5118
+   },
+   "recall": {
+    "panel_hinge": 0.7173,
+    "antenna_missing": 0.9424,
+    "mli_discoloration": 0.9923
+   },
+   "healthy_fp_rate": 0.00314
+  },
+  {
+   "delta": 10.0,
+   "method": "ref2d_s4",
+   "tau_mean": 0.4451,
+   "faults": 20,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.1051,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.2018,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00488
+  },
+  {
+   "delta": 10.0,
+   "method": "warp2d_s4",
+   "tau_mean": 0.324,
+   "faults": 20,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.0152,
+    "antenna_missing": 0.1546,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0185,
+    "antenna_missing": 0.3026,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00492
+  },
+  {
+   "delta": 10.0,
+   "method": "warp2d_s6",
+   "tau_mean": 0.1913,
+   "faults": 20,
+   "healthy": 20,
+   "sun": 2,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 2
+   },
+   "iou": {
+    "panel_hinge": 0.0119,
+    "antenna_missing": 0.21,
+    "mli_discoloration": 0.0157
+   },
+   "recall": {
+    "panel_hinge": 0.0146,
+    "antenna_missing": 0.4235,
+    "mli_discoloration": 0.0383
+   },
+   "healthy_fp_rate": 0.00493
+  },
+  {
+   "delta": 10.0,
+   "method": "warp2d_percam",
+   "tau_mean": 0.2482,
+   "faults": 20,
+   "healthy": 20,
+   "sun": 0,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 0
+   },
+   "iou": {
+    "panel_hinge": 0.0906,
+    "antenna_missing": 0.2232,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.1118,
+    "antenna_missing": 0.4623,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00439
+  },
+  {
+   "delta": 10.0,
+   "method": "reflib_10",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4284,
+    "antenna_missing": 0.5301,
+    "mli_discoloration": 0.7029
+   },
+   "recall": {
+    "panel_hinge": 0.7321,
+    "antenna_missing": 0.927,
+    "mli_discoloration": 0.991
+   },
+   "healthy_fp_rate": 0.00071
+  },
+  {
+   "delta": 20.0,
+   "method": "3dgs_orig",
+   "tau_mean": 0.0653,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 1,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 1
+   },
+   "iou": {
+    "panel_hinge": 0.3258,
+    "antenna_missing": 0.3278,
+    "mli_discoloration": 0.3949
+   },
+   "recall": {
+    "panel_hinge": 0.5195,
+    "antenna_missing": 0.7993,
+    "mli_discoloration": 0.9829
+   },
+   "healthy_fp_rate": 0.00506
+  },
+  {
+   "delta": 20.0,
+   "method": "3dgs_k1_true",
+   "tau_mean": 0.0652,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 1,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 1
+   },
+   "iou": {
+    "panel_hinge": 0.3315,
+    "antenna_missing": 0.3256,
+    "mli_discoloration": 0.3931
+   },
+   "recall": {
+    "panel_hinge": 0.5313,
+    "antenna_missing": 0.7964,
+    "mli_discoloration": 0.9822
+   },
+   "healthy_fp_rate": 0.00513
+  },
+  {
+   "delta": 20.0,
+   "method": "3dgs_mv2",
+   "tau_mean": 0.0653,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 1,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 1
+   },
+   "iou": {
+    "panel_hinge": 0.3258,
+    "antenna_missing": 0.3278,
+    "mli_discoloration": 0.3949
+   },
+   "recall": {
+    "panel_hinge": 0.5195,
+    "antenna_missing": 0.7993,
+    "mli_discoloration": 0.9829
+   },
+   "healthy_fp_rate": 0.00506
+  },
+  {
+   "delta": 20.0,
+   "method": "3dgs_mv2_k1",
+   "tau_mean": 0.0652,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 1,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 1
+   },
+   "iou": {
+    "panel_hinge": 0.3315,
+    "antenna_missing": 0.3256,
+    "mli_discoloration": 0.3931
+   },
+   "recall": {
+    "panel_hinge": 0.5313,
+    "antenna_missing": 0.7964,
+    "mli_discoloration": 0.9822
+   },
+   "healthy_fp_rate": 0.00513
+  },
+  {
+   "delta": 20.0,
+   "method": "ref2d_s4",
+   "tau_mean": 0.5483,
+   "faults": 20,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0429,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0818,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00525
+  },
+  {
+   "delta": 20.0,
+   "method": "warp2d_s4",
+   "tau_mean": 0.5371,
+   "faults": 20,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0493,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0968,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00484
+  },
+  {
+   "delta": 20.0,
+   "method": "warp2d_s6",
+   "tau_mean": 0.5141,
+   "faults": 20,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0242,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0472,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00483
+  },
+  {
+   "delta": 20.0,
+   "method": "warp2d_percam",
+   "tau_mean": 0.3291,
+   "faults": 20,
+   "healthy": 20,
+   "sun": 0,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 0
+   },
+   "iou": {
+    "panel_hinge": 0.0391,
+    "antenna_missing": 0.1362,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0489,
+    "antenna_missing": 0.2678,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00484
+  },
+  {
+   "delta": 20.0,
+   "method": "reflib_10",
+   "tau_mean": 0.04,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.4255,
+    "antenna_missing": 0.4942,
+    "mli_discoloration": 0.6358
+   },
+   "recall": {
+    "panel_hinge": 0.736,
+    "antenna_missing": 0.9406,
+    "mli_discoloration": 0.9981
+   },
+   "healthy_fp_rate": 0.0014
+  },
+  {
+   "delta": 45.0,
+   "method": "3dgs_orig",
+   "tau_mean": 0.0873,
+   "faults": 40,
+   "healthy": 20,
+   "sun": 0,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 0
+   },
+   "iou": {
+    "panel_hinge": 0.3041,
+    "antenna_missing": 0.2909,
+    "mli_discoloration": 0.388
+   },
+   "recall": {
+    "panel_hinge": 0.5177,
+    "antenna_missing": 0.6736,
+    "mli_discoloration": 0.9017
+   },
+   "healthy_fp_rate": 0.00451
+  },
+  {
+   "delta": 45.0,
+   "method": "3dgs_k1_true",
+   "tau_mean": 0.0842,
+   "faults": 57,
+   "healthy": 20,
+   "sun": 0,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 17,
+    "sun_shift_control": 0
+   },
+   "iou": {
+    "panel_hinge": 0.3037,
+    "antenna_missing": 0.2886,
+    "mli_discoloration": 0.3778
+   },
+   "recall": {
+    "panel_hinge": 0.5263,
+    "antenna_missing": 0.699,
+    "mli_discoloration": 0.9104
+   },
+   "healthy_fp_rate": 0.00504
+  },
+  {
+   "delta": 45.0,
+   "method": "3dgs_mv2",
+   "tau_mean": 0.0873,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 0,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 0
+   },
+   "iou": {
+    "panel_hinge": 0.3041,
+    "antenna_missing": 0.2909,
+    "mli_discoloration": 0.388
+   },
+   "recall": {
+    "panel_hinge": 0.5177,
+    "antenna_missing": 0.6736,
+    "mli_discoloration": 0.9017
+   },
+   "healthy_fp_rate": 0.00451
+  },
+  {
+   "delta": 45.0,
+   "method": "3dgs_mv2_k1",
+   "tau_mean": 0.0842,
+   "faults": 60,
+   "healthy": 20,
+   "sun": 0,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 20,
+    "antenna_missing": 20,
+    "mli_discoloration": 20,
+    "sun_shift_control": 0
+   },
+   "iou": {
+    "panel_hinge": 0.3037,
+    "antenna_missing": 0.2886,
+    "mli_discoloration": 0.3778
+   },
+   "recall": {
+    "panel_hinge": 0.5263,
+    "antenna_missing": 0.699,
+    "mli_discoloration": 0.9104
+   },
+   "healthy_fp_rate": 0.00504
+  },
+  {
+   "delta": 45.0,
+   "method": "ref2d_s4",
+   "tau_mean": 0.5625,
+   "faults": 20,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 20,
+    "mli_discoloration": 0,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0251,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0476,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00526
+  },
+  {
+   "delta": 45.0,
+   "method": "warp2d_s4",
+   "tau_mean": 0.5594,
+   "faults": 19,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 19,
+    "mli_discoloration": 0,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.008,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0149,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00482
+  },
+  {
+   "delta": 45.0,
+   "method": "warp2d_s6",
+   "tau_mean": 0.5573,
+   "faults": 14,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 14,
+    "mli_discoloration": 0,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0026,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0046,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00489
+  },
+  {
+   "delta": 45.0,
+   "method": "warp2d_percam",
+   "tau_mean": 0.472,
+   "faults": 0,
+   "healthy": 20,
+   "sun": 20,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 0,
+    "antenna_missing": 0,
+    "mli_discoloration": 0,
+    "sun_shift_control": 20
+   },
+   "iou": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.0284,
+    "mli_discoloration": 0.0
+   },
+   "recall": {
+    "panel_hinge": 0.0,
+    "antenna_missing": 0.052,
+    "mli_discoloration": 0.0
+   },
+   "healthy_fp_rate": 0.00464
+  },
+  {
+   "delta": 45.0,
+   "method": "reflib_10",
+   "tau_mean": 0.156,
+   "faults": 51,
+   "healthy": 20,
+   "sun": 5,
+   "by_scenario": {
+    "healthy_control": 20,
+    "panel_hinge": 19,
+    "antenna_missing": 20,
+    "mli_discoloration": 12,
+    "sun_shift_control": 5
+   },
+   "iou": {
+    "panel_hinge": 0.1869,
+    "antenna_missing": 0.2519,
+    "mli_discoloration": 0.2861
+   },
+   "recall": {
+    "panel_hinge": 0.2615,
+    "antenna_missing": 0.5451,
+    "mli_discoloration": 0.6807
+   },
+   "healthy_fp_rate": 0.00495
+  }
+ ],
+ "heldout": {
+  "port_hinge_5deg": {
+   "expected": "GEOMETRIC:solar_array_port",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "GEOMETRIC CHANGE: solar_array_port",
+   "last_mv2_verdict": "GEOMETRIC CHANGE: solar_array_port",
+   "last_mv2_comp": {
+    "id": 2,
+    "evaluated": 8976,
+    "flagged": 1481,
+    "fraction": 0.16499554367201427,
+    "threshold": 0.020334224598930483,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "geometric",
+    "gaussians_tested": 1481,
+    "vanished_share": 0.088,
+    "inconsistent_share": 0.302,
+    "new_matter_fraction": 0.133
+   }
+  },
+  "port_hinge_10deg": {
+   "expected": "GEOMETRIC:solar_array_port",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "GEOMETRIC CHANGE: solar_array_port",
+   "last_mv2_verdict": "GEOMETRIC CHANGE: solar_array_port",
+   "last_mv2_comp": {
+    "id": 2,
+    "evaluated": 8976,
+    "flagged": 5012,
+    "fraction": 0.5583778966131907,
+    "threshold": 0.020334224598930483,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "geometric",
+    "gaussians_tested": 5012,
+    "vanished_share": 0.101,
+    "inconsistent_share": 0.115,
+    "new_matter_fraction": 0.135
+   }
+  },
+  "port_hinge_15deg": {
+   "expected": "GEOMETRIC:solar_array_port",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "GEOMETRIC CHANGE: solar_array_port",
+   "last_mv2_verdict": "GEOMETRIC CHANGE: solar_array_port",
+   "last_mv2_comp": {
+    "id": 2,
+    "evaluated": 8976,
+    "flagged": 6323,
+    "fraction": 0.7044340463458111,
+    "threshold": 0.020334224598930483,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "geometric",
+    "gaussians_tested": 6323,
+    "vanished_share": 0.151,
+    "inconsistent_share": 0.098,
+    "new_matter_fraction": 0.145
+   }
+  },
+  "port_hinge_22deg": {
+   "expected": "GEOMETRIC:solar_array_port",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "GEOMETRIC CHANGE: solar_array_port",
+   "last_mv2_verdict": "GEOMETRIC CHANGE: solar_array_port",
+   "last_mv2_comp": {
+    "id": 2,
+    "evaluated": 8976,
+    "flagged": 7123,
+    "fraction": 0.7935606060606061,
+    "threshold": 0.020334224598930483,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "geometric",
+    "gaussians_tested": 7123,
+    "vanished_share": 0.19,
+    "inconsistent_share": 0.091,
+    "new_matter_fraction": 0.137
+   }
+  },
+  "stbd_hinge_15deg": {
+   "expected": "GEOMETRIC:solar_array_starboard",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "GEOMETRIC CHANGE: solar_array_starboard",
+   "last_mv2_verdict": "GEOMETRIC CHANGE: solar_array_starboard",
+   "last_mv2_comp": {
+    "id": 3,
+    "evaluated": 9358,
+    "flagged": 5966,
+    "fraction": 0.6375293866210728,
+    "threshold": 0.02,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "geometric",
+    "gaussians_tested": 5966,
+    "vanished_share": 0.118,
+    "inconsistent_share": 0.134,
+    "new_matter_fraction": 0.128
+   }
+  },
+  "mli_1pct": {
+   "expected": "APPEARANCE:bus",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_comp": {
+    "id": 1,
+    "evaluated": 19965,
+    "flagged": 688,
+    "fraction": 0.0344603055346857,
+    "threshold": 0.02,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "appearance",
+    "gaussians_tested": 688,
+    "vanished_share": 0.0,
+    "inconsistent_share": 0.084,
+    "new_matter_fraction": 0.0
+   }
+  },
+  "mli_2pct": {
+   "expected": "APPEARANCE:bus",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_comp": {
+    "id": 1,
+    "evaluated": 19965,
+    "flagged": 1102,
+    "fraction": 0.055196594039569245,
+    "threshold": 0.02,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "appearance",
+    "gaussians_tested": 1102,
+    "vanished_share": 0.0,
+    "inconsistent_share": 0.055,
+    "new_matter_fraction": 0.0
+   }
+  },
+  "mli_3pct": {
+   "expected": "APPEARANCE:bus",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_comp": {
+    "id": 1,
+    "evaluated": 19965,
+    "flagged": 1405,
+    "fraction": 0.07037315301778112,
+    "threshold": 0.02,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "appearance",
+    "gaussians_tested": 1405,
+    "vanished_share": 0.0,
+    "inconsistent_share": 0.063,
+    "new_matter_fraction": 0.0
+   }
+  },
+  "mli_4.7pct": {
+   "expected": "APPEARANCE:bus",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_comp": {
+    "id": 1,
+    "evaluated": 19965,
+    "flagged": 1969,
+    "fraction": 0.09862258953168045,
+    "threshold": 0.02,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "appearance",
+    "gaussians_tested": 1969,
+    "vanished_share": 0.0,
+    "inconsistent_share": 0.08,
+    "new_matter_fraction": 0.0
+   }
+  },
+  "thruster_missing": {
+   "expected": "GEOMETRIC:thruster",
+   "orig_detected": 0,
+   "orig_typed": 0,
+   "mv2_detected": 0,
+   "mv2_typed": 0,
+   "last_orig_verdict": "NO CHANGE",
+   "last_mv2_verdict": "NO CHANGE",
+   "last_mv2_comp": {
+    "id": 5,
+    "evaluated": 523,
+    "flagged": 0,
+    "fraction": 0.0,
+    "threshold": 0.02,
+    "changed": false
+   },
+   "last_mv2_cls": null
+  },
+  "radiator_degraded": {
+   "expected": "APPEARANCE:bus",
+   "orig_detected": 10,
+   "orig_typed": 10,
+   "mv2_detected": 10,
+   "mv2_typed": 10,
+   "last_orig_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_verdict": "APPEARANCE CHANGE: bus",
+   "last_mv2_comp": {
+    "id": 1,
+    "evaluated": 19965,
+    "flagged": 1481,
+    "fraction": 0.07417981467568245,
+    "threshold": 0.02,
+    "changed": true
+   },
+   "last_mv2_cls": {
+    "type": "appearance",
+    "gaussians_tested": 1481,
+    "vanished_share": 0.113,
+    "inconsistent_share": 0.0,
+    "new_matter_fraction": 0.0
+   }
+  }
+ },
+ "seconds": 3054.2
+}
