@@ -19,7 +19,12 @@
     "antenna_missing": 0.4933,
     "mli_discoloration": 0.6856
    },
-   "healthy_fp_rate": 0.00098
+   "healthy_fp_rate": 0.00098,
+   "recall": {
+    "panel_hinge": 0.7232,
+    "antenna_missing": 0.9452,
+    "mli_discoloration": 0.9943
+   }
   },
   {
    "delta": 0.0,
@@ -40,7 +45,12 @@
     "antenna_missing": 0.4933,
     "mli_discoloration": 0.6856
    },
-   "healthy_fp_rate": 0.00098
+   "healthy_fp_rate": 0.00098,
+   "recall": {
+    "panel_hinge": 0.7232,
+    "antenna_missing": 0.9452,
+    "mli_discoloration": 0.9943
+   }
   },
   {
    "delta": 0.0,
@@ -61,7 +71,12 @@
     "antenna_missing": 0.4933,
     "mli_discoloration": 0.6856
    },
-   "healthy_fp_rate": 0.00098
+   "healthy_fp_rate": 0.00098,
+   "recall": {
+    "panel_hinge": 0.7232,
+    "antenna_missing": 0.9452,
+    "mli_discoloration": 0.9943
+   }
   },
   {
    "delta": 0.5,
@@ -82,7 +97,12 @@
     "antenna_missing": 0.5161,
     "mli_discoloration": 0.709
    },
-   "healthy_fp_rate": 0.00061
+   "healthy_fp_rate": 0.00061,
+   "recall": {
+    "panel_hinge": 0.7217,
+    "antenna_missing": 0.9449,
+    "mli_discoloration": 0.9945
+   }
   },
   {
    "delta": 0.5,
@@ -103,7 +123,12 @@
     "antenna_missing": 0.5161,
     "mli_discoloration": 0.709
    },
-   "healthy_fp_rate": 0.00061
+   "healthy_fp_rate": 0.00061,
+   "recall": {
+    "panel_hinge": 0.7217,
+    "antenna_missing": 0.9449,
+    "mli_discoloration": 0.9945
+   }
   },
   {
    "delta": 0.5,
@@ -124,7 +149,12 @@
     "antenna_missing": 0.5161,
     "mli_discoloration": 0.709
    },
-   "healthy_fp_rate": 0.00061
+   "healthy_fp_rate": 0.00061,
+   "recall": {
+    "panel_hinge": 0.7217,
+    "antenna_missing": 0.9449,
+    "mli_discoloration": 0.9945
+   }
   },
   {
    "delta": 1.0,
@@ -145,7 +175,12 @@
     "antenna_missing": 0.5273,
     "mli_discoloration": 0.7041
    },
-   "healthy_fp_rate": 0.00051
+   "healthy_fp_rate": 0.00051,
+   "recall": {
+    "panel_hinge": 0.7216,
+    "antenna_missing": 0.9477,
+    "mli_discoloration": 0.9946
+   }
   },
   {
    "delta": 1.0,
@@ -166,7 +201,12 @@
     "antenna_missing": 0.5273,
     "mli_discoloration": 0.7041
    },
-   "healthy_fp_rate": 0.00051
+   "healthy_fp_rate": 0.00051,
+   "recall": {
+    "panel_hinge": 0.7216,
+    "antenna_missing": 0.9477,
+    "mli_discoloration": 0.9946
+   }
   },
   {
    "delta": 1.0,
@@ -187,7 +227,12 @@
     "antenna_missing": 0.5273,
     "mli_discoloration": 0.7041
    },
-   "healthy_fp_rate": 0.00051
+   "healthy_fp_rate": 0.00051,
+   "recall": {
+    "panel_hinge": 0.7216,
+    "antenna_missing": 0.9477,
+    "mli_discoloration": 0.9946
+   }
   },
   {
    "delta": 2.0,
@@ -208,7 +253,12 @@
     "antenna_missing": 0.5444,
     "mli_discoloration": 0.7668
    },
-   "healthy_fp_rate": 0.00043
+   "healthy_fp_rate": 0.00043,
+   "recall": {
+    "panel_hinge": 0.7224,
+    "antenna_missing": 0.9478,
+    "mli_discoloration": 0.9947
+   }
   },
   {
    "delta": 2.0,
@@ -229,7 +279,12 @@
     "antenna_missing": 0.5444,
     "mli_discoloration": 0.7668
    },
-   "healthy_fp_rate": 0.00043
+   "healthy_fp_rate": 0.00043,
+   "recall": {
+    "panel_hinge": 0.7224,
+    "antenna_missing": 0.9478,
+    "mli_discoloration": 0.9947
+   }
   },
   {
    "delta": 2.0,
@@ -250,7 +305,12 @@
     "antenna_missing": 0.5444,
     "mli_discoloration": 0.7668
    },
-   "healthy_fp_rate": 0.00043
+   "healthy_fp_rate": 0.00043,
+   "recall": {
+    "panel_hinge": 0.7224,
+    "antenna_missing": 0.9478,
+    "mli_discoloration": 0.9947
+   }
   },
   {
    "delta": 3.0,
@@ -271,7 +331,12 @@
     "antenna_missing": 0.5549,
     "mli_discoloration": 0.7803
    },
-   "healthy_fp_rate": 0.00025
+   "healthy_fp_rate": 0.00025,
+   "recall": {
+    "panel_hinge": 0.7228,
+    "antenna_missing": 0.9476,
+    "mli_discoloration": 0.9941
+   }
   },
   {
    "delta": 3.0,
@@ -292,7 +357,12 @@
     "antenna_missing": 0.5549,
     "mli_discoloration": 0.7803
    },
-   "healthy_fp_rate": 0.00025
+   "healthy_fp_rate": 0.00025,
+   "recall": {
+    "panel_hinge": 0.7228,
+    "antenna_missing": 0.9476,
+    "mli_discoloration": 0.9941
+   }
   },
   {
    "delta": 3.0,
@@ -313,7 +383,12 @@
     "antenna_missing": 0.5549,
     "mli_discoloration": 0.7803
    },
-   "healthy_fp_rate": 0.00025
+   "healthy_fp_rate": 0.00025,
+   "recall": {
+    "panel_hinge": 0.7228,
+    "antenna_missing": 0.9476,
+    "mli_discoloration": 0.9941
+   }
   },
   {
    "delta": 5.0,
@@ -334,7 +409,12 @@
     "antenna_missing": 0.5459,
     "mli_discoloration": 0.7708
    },
-   "healthy_fp_rate": 0.00034
+   "healthy_fp_rate": 0.00034,
+   "recall": {
+    "panel_hinge": 0.722,
+    "antenna_missing": 0.9495,
+    "mli_discoloration": 0.9947
+   }
   },
   {
    "delta": 5.0,
@@ -355,7 +435,12 @@
     "antenna_missing": 0.5459,
     "mli_discoloration": 0.7708
    },
-   "healthy_fp_rate": 0.00034
+   "healthy_fp_rate": 0.00034,
+   "recall": {
+    "panel_hinge": 0.722,
+    "antenna_missing": 0.9495,
+    "mli_discoloration": 0.9947
+   }
   },
   {
    "delta": 5.0,
@@ -376,7 +461,12 @@
     "antenna_missing": 0.5459,
     "mli_discoloration": 0.7708
    },
-   "healthy_fp_rate": 0.00034
+   "healthy_fp_rate": 0.00034,
+   "recall": {
+    "panel_hinge": 0.722,
+    "antenna_missing": 0.9495,
+    "mli_discoloration": 0.9947
+   }
   },
   {
    "delta": 10.0,
@@ -397,7 +487,12 @@
     "antenna_missing": 0.5002,
     "mli_discoloration": 0.6672
    },
-   "healthy_fp_rate": 0.0012
+   "healthy_fp_rate": 0.0012,
+   "recall": {
+    "panel_hinge": 0.7196,
+    "antenna_missing": 0.9492,
+    "mli_discoloration": 0.9922
+   }
   },
   {
    "delta": 10.0,
@@ -418,7 +513,12 @@
     "antenna_missing": 0.5002,
     "mli_discoloration": 0.6672
    },
-   "healthy_fp_rate": 0.0012
+   "healthy_fp_rate": 0.0012,
+   "recall": {
+    "panel_hinge": 0.7196,
+    "antenna_missing": 0.9492,
+    "mli_discoloration": 0.9922
+   }
   },
   {
    "delta": 10.0,
@@ -439,7 +539,12 @@
     "antenna_missing": 0.5002,
     "mli_discoloration": 0.6672
    },
-   "healthy_fp_rate": 0.0012
+   "healthy_fp_rate": 0.0012,
+   "recall": {
+    "panel_hinge": 0.7196,
+    "antenna_missing": 0.9492,
+    "mli_discoloration": 0.9922
+   }
   },
   {
    "delta": 20.0,
@@ -460,7 +565,12 @@
     "antenna_missing": 0.3633,
     "mli_discoloration": 0.3939
    },
-   "healthy_fp_rate": 0.00457
+   "healthy_fp_rate": 0.00457,
+   "recall": {
+    "panel_hinge": 0.7274,
+    "antenna_missing": 0.9311,
+    "mli_discoloration": 0.9985
+   }
   },
   {
    "delta": 20.0,
@@ -481,7 +591,12 @@
     "antenna_missing": 0.3633,
     "mli_discoloration": 0.3939
    },
-   "healthy_fp_rate": 0.00457
+   "healthy_fp_rate": 0.00457,
+   "recall": {
+    "panel_hinge": 0.7274,
+    "antenna_missing": 0.9311,
+    "mli_discoloration": 0.9985
+   }
   },
   {
    "delta": 20.0,
@@ -502,7 +617,12 @@
     "antenna_missing": 0.3633,
     "mli_discoloration": 0.3941
    },
-   "healthy_fp_rate": 0.00456
+   "healthy_fp_rate": 0.00456,
+   "recall": {
+    "panel_hinge": 0.7274,
+    "antenna_missing": 0.9311,
+    "mli_discoloration": 0.9985
+   }
   },
   {
    "delta": 45.0,
@@ -523,7 +643,12 @@
     "antenna_missing": 0.4083,
     "mli_discoloration": 0.4486
    },
-   "healthy_fp_rate": 0.00322
+   "healthy_fp_rate": 0.00322,
+   "recall": {
+    "panel_hinge": 0.744,
+    "antenna_missing": 0.9367,
+    "mli_discoloration": 0.9967
+   }
   },
   {
    "delta": 45.0,
@@ -544,7 +669,12 @@
     "antenna_missing": 0.4083,
     "mli_discoloration": 0.4486
    },
-   "healthy_fp_rate": 0.00322
+   "healthy_fp_rate": 0.00322,
+   "recall": {
+    "panel_hinge": 0.744,
+    "antenna_missing": 0.9367,
+    "mli_discoloration": 0.9967
+   }
   },
   {
    "delta": 45.0,
@@ -565,7 +695,12 @@
     "antenna_missing": 0.4103,
     "mli_discoloration": 0.4559
    },
-   "healthy_fp_rate": 0.00313
+   "healthy_fp_rate": 0.00313,
+   "recall": {
+    "panel_hinge": 0.744,
+    "antenna_missing": 0.9367,
+    "mli_discoloration": 0.9967
+   }
   }
  ],
  "seconds": 2256.7

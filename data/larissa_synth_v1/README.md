@@ -50,5 +50,4 @@ imagery.
 
 ## Licence
 
-Not yet chosen. The repository has no licence file; add one (for example
-CC BY 4.0 for the data) before citing the dataset publicly.
+Released under the [MIT License](../../LICENSE).

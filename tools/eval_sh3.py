@@ -122,6 +122,7 @@ def main():
         geom_flr = prep_3dgs_geom(base_outs, S, S, use_floor=True)
         counts = {m: {s: 0 for s in FAULTS} for m in methods}
         ious = {m: {s: [] for s in TARGET} for m in methods}
+        recs = {m: {s: [] for s in TARGET} for m in methods}
         fps = {m: [] for m in methods}
         taus = {m: [] for m in methods}
         for seed in range(args.seeds):
@@ -159,11 +160,12 @@ def main():
                     masks, fl, cd = vote_3dgs_from_dmap(comps, geom_u, dm, t_u, min_votes=mv_u, comp_thresholds=th_u)
                     cl = classify_3dgs_fast(comps, geom_u, obs_b, base_blur, masks, fl, cd, use_true_median=tm_u)
                     counts[mkey][name] += int(correct(verdict(cl), EXPECTED[name]))
-                    iou, _, fp = fast_metrics(masks, gts)
+                    iou, rec, fp = fast_metrics(masks, gts)
                     if name == "healthy_control":
                         fps[mkey].append(fp)
                     if name in TARGET:
                         ious[mkey][name].append(iou)
+                        recs[mkey][name].append(rec)
         for m in methods:
             summary.append({
                 "delta": delta, "method": m, "tau_mean": round(st.mean(taus[m]), 4),
@@ -171,6 +173,7 @@ def main():
                 "healthy": counts[m]["healthy_control"], "sun": counts[m]["sun_shift_control"],
                 "by_scenario": counts[m],
                 "iou": {s: round(st.mean(ious[m][s]), 4) for s in TARGET},
+                "recall": {s: round(st.mean(recs[m][s]), 4) for s in TARGET},
                 "healthy_fp_rate": round(st.mean(fps[m]), 5),
             })
     out_path = out_dir / "sh3_offsets_eval.json"
