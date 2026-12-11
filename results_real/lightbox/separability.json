@@ -1,0 +1,37 @@
+{
+ "domain": "lightbox",
+ "tau_spacecraft_pixels_q995": 0.8633156940341007,
+ "healthy_spacecraft_median_d": 0.028579995036125183,
+ "factors": {
+  "0.5": {
+   "patch_pixels": 85864,
+   "unchanged_pixels": 1616961,
+   "mean_patch_contrast": 0.09370983139014066,
+   "auc": 0.5917427424328008,
+   "patch_recall_at_tau_spacecraft": 0.00023292648840026088,
+   "unchanged_marked_at_tau_spacecraft": 0.004604934812899013,
+   "patch_recall_at_0.04": 0.6274806671014628,
+   "unchanged_marked_at_0.04": 0.4857717656764758
+  },
+  "0.25": {
+   "patch_pixels": 85864,
+   "unchanged_pixels": 1616961,
+   "mean_patch_contrast": 0.14043886917851753,
+   "auc": 0.6576369282237026,
+   "patch_recall_at_tau_spacecraft": 0.0,
+   "unchanged_marked_at_tau_spacecraft": 0.004604934812899013,
+   "patch_recall_at_0.04": 0.7039853722165285,
+   "unchanged_marked_at_0.04": 0.4857717656764758
+  },
+  "0.0": {
+   "patch_pixels": 85864,
+   "unchanged_pixels": 1616961,
+   "mean_patch_contrast": 0.18285257536083904,
+   "auc": 0.7305268300160719,
+   "patch_recall_at_tau_spacecraft": 0.0,
+   "unchanged_marked_at_tau_spacecraft": 0.004604934812899013,
+   "patch_recall_at_0.04": 0.8360081058417963,
+   "unchanged_marked_at_0.04": 0.4857717656764758
+  }
+ }
+}
