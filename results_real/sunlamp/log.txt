@@ -1,0 +1,47 @@
+sunlamp: 2177 photos at 480x300
+train 600, unseen 1577
+iter 500 loss 0.0318 gaussians 80000 104s
+iter 1000 loss 0.0382 gaussians 80000 203s
+iter 1500 loss 0.0792 gaussians 80000 302s
+iter 2000 loss 0.0270 gaussians 17464 383s
+iter 2500 loss 0.0144 gaussians 17464 442s
+iter 3000 loss 0.0134 gaussians 17464 505s
+iter 3500 loss 0.0432 gaussians 17464 570s
+iter 4000 loss 0.0189 gaussians 15176 638s
+iter 4500 loss 0.0237 gaussians 15176 707s
+iter 5000 loss 0.0588 gaussians 15176 779s
+iter 5500 loss 0.0406 gaussians 15176 852s
+iter 6000 loss 0.0468 gaussians 15176 926s
+render {"train": {"psnr": 21.758872078911118, "obj_share_above_0.04": 0.7448920011520386, "obj_median_d": 0.08831840381026268}, "unseen": {"psnr": 21.498009370627162, "obj_share_above_0.04": 0.7738916277885437, "obj_median_d": 0.1058759093284607}}
+calibration {'tau': 0.35361398041248304, 'healthy_flag_fraction': 0.0, 'alarm_level': 0.02}
+group 0: healthy 0.002 alarm False | patch frac 0.002 alarm False recall 0.00
+group 1: healthy 0.005 alarm False | patch frac 0.006 alarm False recall 0.00
+group 2: healthy 0.002 alarm False | patch frac 0.002 alarm False recall 0.00
+group 3: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 4: healthy 0.001 alarm False | patch frac 0.001 alarm False recall 0.00
+group 5: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 6: healthy 0.019 alarm False | patch frac 0.023 alarm True recall 0.00
+group 7: healthy 0.028 alarm True | patch frac 0.028 alarm True recall 0.00
+group 8: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 9: healthy 0.002 alarm False | patch frac 0.002 alarm False recall 0.00
+group 10: healthy 0.009 alarm False | patch frac 0.012 alarm False recall 0.00
+group 11: healthy 0.016 alarm False | patch frac 0.016 alarm False recall 0.00
+group 12: healthy 0.010 alarm False | patch frac 0.009 alarm False recall 0.01
+group 13: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 14: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 15: healthy 0.010 alarm False | patch frac 0.010 alarm False recall 0.00
+group 16: healthy 0.001 alarm False | patch frac 0.001 alarm False recall 0.00
+group 17: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 18: healthy 0.001 alarm False | patch frac 0.002 alarm False recall 0.00
+group 19: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 20: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 21: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 22: healthy 0.010 alarm False | patch frac 0.011 alarm False recall 0.00
+group 23: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 24: healthy 0.003 alarm False | patch frac 0.003 alarm False recall 0.01
+group 25: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 26: healthy 0.001 alarm False | patch frac 0.000 alarm False recall 0.00
+group 27: healthy 0.000 alarm False | patch frac 0.000 alarm False recall 0.00
+group 28: healthy 0.005 alarm False | patch frac 0.005 alarm False recall 0.00
+group 29: healthy 0.007 alarm False | patch frac 0.007 alarm False recall 0.00
+summary {"groups": 30, "healthy_false_alarms": 1, "faults_detected": 2, "healthy_fraction_median": 0.0010189148524612, "fault_fraction_median": 0.0014035236069010746, "patch_recall_median": 0.0}

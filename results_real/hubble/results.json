@@ -1,0 +1,77 @@
+[
+ {
+  "kind": "no change",
+  "reference": "s109e5026",
+  "new": "s109e5031",
+  "matches": 275,
+  "inliers": 193,
+  "registered": true,
+  "inlier_share": 0.7018181818181818,
+  "object_px": 454263,
+  "median_d_object": 0.10364560037851334,
+  "share_object_above": {
+   "0.04": 0.7937538623809814,
+   "0.08": 0.6076655983924866,
+   "0.16": 0.29324421286582947,
+   "0.32": 0.03810787945985794
+  }
+ },
+ {
+  "kind": "no change",
+  "reference": "s109e5011",
+  "new": "s109e5014",
+  "matches": 111,
+  "inliers": 46,
+  "registered": true,
+  "inlier_share": 0.4144144144144144,
+  "object_px": 238640,
+  "median_d_object": 0.21870151162147522,
+  "share_object_above": {
+   "0.04": 0.9031805396080017,
+   "0.08": 0.8408900499343872,
+   "0.16": 0.7084437012672424,
+   "0.32": 0.19430941343307495
+  }
+ },
+ {
+  "kind": "no change",
+  "reference": "s109e5014",
+  "new": "s109e5018",
+  "matches": 19,
+  "inliers": 5,
+  "registered": false
+ },
+ {
+  "kind": "change",
+  "reference": "s109e5018",
+  "new": "S109E5873",
+  "matches": 44,
+  "inliers": 22,
+  "registered": true,
+  "inlier_share": 0.5,
+  "object_px": 593851,
+  "median_d_object": 0.3673435151576996,
+  "share_object_above": {
+   "0.04": 0.9652050733566284,
+   "0.08": 0.9211216568946838,
+   "0.16": 0.7819638252258301,
+   "0.32": 0.5508620738983154
+  }
+ },
+ {
+  "kind": "change",
+  "reference": "s109e5014",
+  "new": "S109E5872",
+  "matches": 16,
+  "inliers": 7,
+  "registered": false
+ },
+ {
+  "kind": "change",
+  "reference": "s109e5011",
+  "new": "s125e006669",
+  "matches": 16,
+  "inliers": 6,
+  "registered": false
+ }
+]
